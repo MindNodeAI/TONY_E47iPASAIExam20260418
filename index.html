@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPAS AI應用規劃師考前衝刺系統 | TONY 老師</title>
+    
+    <!-- 核心字體與圖示套件 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- 🌟 MathJax LaTeX 數學公式渲染引擎 -->
+    <script>
+        window.mathJaxIsReady = false;
+        window.MathJax = {
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                    window.mathJaxIsReady = true;
+                }
+            },
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        /* 🌟 Typography Polish 頂級字體渲染與優化 */
+        body { 
+            font-family: 'Inter', 'Noto Sans TC', sans-serif; 
+            -webkit-font-smoothing: antialiased; 
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            background: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+        }
+        
+        ::selection { background: #4f46e5; color: #ffffff; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .keyword { color: #4f46e5; font-weight: 800; cursor: pointer; background-color: #e0e7ff; padding: 0.2rem 0.6rem; border-radius: 0.5rem; transition: all 0.2s ease; display: inline-block; border-bottom: 2px dashed #a5b4fc; margin: 0.1rem 0; }
+        .keyword:hover { background-color: #4f46e5; color: #ffffff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); border-bottom-color: transparent;}
+
+        .markdown-body { font-size: 1.05rem; line-height: 1.85; color: #334155; }
+        .markdown-body h2 { font-size: 2.2rem; font-weight: 900; color: #0f172a; margin: 3rem 0 1.5rem; border-bottom: 3px solid #e2e8f0; padding-bottom: 0.75rem; letter-spacing: -0.025em;}
+        .markdown-body h3 { font-size: 1.5rem; font-weight: 900; color: #1e293b; margin: 2.5rem 0 1.25rem; display: flex; align-items: center; gap: 0.75rem;}
+        .markdown-body h4 { font-size: 1.2rem; font-weight: 800; color: #1e293b; margin: 1.5rem 0 1rem; border-left: 6px solid #ef4444; padding-left: 1rem; background: #fef2f2; padding-top: 0.6rem; padding-bottom: 0.6rem; border-radius: 0 0.5rem 0.5rem 0;}
+        .markdown-body p { margin-bottom: 1.5rem; font-weight: 500; color: #475569; }
+        .markdown-body ul { list-style-type: none; padding-left: 0.5rem; margin-bottom: 1.5rem; }
+        .markdown-body ul li { position: relative; padding-left: 1.75rem; margin-bottom: 0.85rem; font-weight: 500; color: #475569;}
+        .markdown-body ul li::before { content: '✦'; position: absolute; left: 0; color: #ef4444; font-weight: 900; }
+        .markdown-body strong { color: #0f172a; font-weight: 900; background-color: #fef08a; padding: 2px 6px; border-radius: 4px;}
+        
+        .glass-card { background: #ffffff; border-radius: 2rem; border: 1px solid #e2e8f0; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); padding: 3rem; margin-bottom: 3rem;}
+        
+        .nav-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-active { background-color: #f1f5f9; color: #4f46e5 !important; font-weight: 900; box-shadow: inset 6px 0 0 0 #4f46e5; transform: translateX(4px); }
+        .nav-future-active { background-color: #1e293b; color: #fbbf24 !important; font-weight: 900; box-shadow: inset 6px 0 0 0 #fbbf24; transform: translateX(4px); }
+        .nav-rag-active { background-color: #312e81 !important; box-shadow: inset 0 4px 10px rgba(0,0,0,0.5); transform: translateY(2px); }
+
+        .btn-close-svg { width: 1.25rem; height: 1.25rem; stroke: white; stroke-width: 3; }
+        .tech-tag { font-size: 0.75rem; font-weight: 900; padding: 0.25rem 0.5rem; border-radius: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.5rem; }
+        .tag-core { background: #fee2e2; color: #991b1b; }
+        
+        /* Loading Overlay */
+        #globalLoader { transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="text-[#334155] overflow-hidden h-screen w-full relative">
+
+    <!-- 全局讀取遮罩 -->
+    <div id="globalLoader" class="fixed inset-0 bg-[#0a0a0a] z-[999] flex flex-col items-center justify-center text-white">
+        <i class="fa-solid fa-circle-notch fa-spin text-5xl text-indigo-500 mb-6"></i>
+        <h2 class="text-xl font-black tracking-widest">系統啟動中...</h2>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 🔒 AUTH VIEW (登入與註冊閘門) -->
+    <!-- ========================================== -->
+    <div id="authView" class="hidden absolute inset-0 z-[100] bg-[#0a0a0a] flex items-center justify-center overflow-y-auto">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/30 via-black to-black pointer-events-none"></div>
+        <div class="w-full max-w-md p-8 md:p-10 bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2.5rem] shadow-2xl relative z-10 mx-4 my-8 fade-in">
+            <div class="text-center mb-8">
+                <img src="https://i.postimg.cc/fT2sQW09/1.png" class="w-20 h-20 mx-auto rounded-2xl shadow-lg mb-6 object-cover border-2 border-indigo-500/50">
+                <h1 class="text-2xl font-black text-white tracking-tight mb-2">iPAS AI 考前衝刺系統</h1>
+                <p class="text-slate-400 text-sm font-bold tracking-widest uppercase">TONY YANG MASTER CLASS</p>
+            </div>
+
+            <!-- 錯誤/成功訊息提示區 -->
+            <div id="authMessage" class="hidden mb-6 p-4 rounded-xl text-sm font-bold text-center border"></div>
+
+            <form id="authForm" onsubmit="window.handleAuthSubmit(event)" class="space-y-5">
+                <div id="identityGroup" class="hidden">
+                    <label class="block text-slate-300 text-xs font-bold mb-2 uppercase tracking-wider">您的身分</label>
+                    <select id="userIdentity" class="w-full bg-black/50 border border-slate-600 text-white rounded-xl px-4 py-3.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all">
+                        <option value="TONY老師學員">TONY 老師專屬學員</option>
+                        <option value="一般訪客">一般訪客</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-slate-300 text-xs font-bold mb-2 uppercase tracking-wider">電子信箱</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
+                        <input type="email" id="authEmail" required class="w-full bg-black/50 border border-slate-600 text-white rounded-xl px-4 py-3.5 pl-11 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">密碼</label>
+                        <button type="button" onclick="window.handleResetPassword()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold transition-colors">忘記密碼?</button>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
+                        <input type="password" id="authPassword" required minlength="6" class="w-full bg-black/50 border border-slate-600 text-white rounded-xl px-4 py-3.5 pl-11 pr-11 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all" placeholder="至少 6 個字元">
+                        <button type="button" onclick="window.togglePasswordVisibility()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-white transition-colors">
+                            <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 🌟 垃圾郵件溫馨提醒區塊 -->
+                <div id="spamWarning" class="hidden bg-[#4a3f2d] border border-[#85652d] rounded-xl p-4 mt-2 flex items-start gap-3 shadow-lg fade-in">
+                    <i class="fa-solid fa-triangle-exclamation text-[#facc15] mt-0.5 text-base drop-shadow-md"></i>
+                    <p id="spamWarningText" class="text-[#fef08a] text-[13px] font-bold tracking-wide leading-relaxed">
+                        溫馨提醒：註冊確認信有時會跑到<span class="text-white font-black">「垃圾郵件匣」</span>，請記得前往確認唷！
+                    </p>
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 rounded-xl shadow-[0_0_20px_rgba(79,70,229,0.3)] transition-all active:scale-95 mt-4">
+                    登入系統
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <button type="button" onclick="window.toggleAuthMode()" id="authModeToggleBtn" class="text-sm text-slate-400 hover:text-white font-bold transition-colors">
+                    還沒有帳號？點此註冊
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ⚙️ ADMIN VIEW (管理者後台) -->
+    <!-- ========================================== -->
+    <div id="adminView" class="hidden absolute inset-0 z-[90] bg-[#f8fafc] flex-col overflow-hidden h-screen">
+        <header class="bg-[#0a0a0a] text-white flex-shrink-0 h-[76px] flex items-center justify-between px-6 md:px-10 shadow-lg">
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-shield-halved text-yellow-400 text-2xl"></i>
+                <h1 class="text-xl font-black tracking-widest">系統管理後台</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="window.exportUsersCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-2 active:scale-95">
+                    <i class="fa-solid fa-file-csv"></i> <span class="hidden md:inline">匯出 CSV</span>
+                </button>
+                <button onclick="window.closeAdminDashboard()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 active:scale-95">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden md:inline">返回主系統</span>
+                </button>
+            </div>
+        </header>
+        <div class="flex-1 overflow-y-auto p-6 md:p-10">
+            <div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                    <h2 class="text-lg font-black text-slate-800">註冊會員列表</h2>
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-xs font-bold" id="totalUsersCount">總數: 0</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-slate-100 text-slate-500 uppercase tracking-wider text-xs font-black">
+                            <tr>
+                                <th class="px-6 py-4">信箱</th>
+                                <th class="px-6 py-4">身分</th>
+                                <th class="px-6 py-4">權限</th>
+                                <th class="px-6 py-4">登入次數</th>
+                                <th class="px-6 py-4">註冊時間</th>
+                                <th class="px-6 py-4 text-right">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody" class="divide-y divide-slate-100 text-slate-700 font-medium">
+                            <!-- JS 動態渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 🚀 MAIN APP VIEW (主應用區) -->
+    <!-- ========================================== -->
+    <div id="appView" class="hidden flex-col h-screen w-full relative">
+        <header class="bg-[#0a0a0a] text-white z-50 flex-shrink-0 border-b-[4px] border-[#ef4444] shadow-2xl relative">
+            <div class="max-w-[1800px] mx-auto px-4 md:px-10 flex justify-between items-center h-[86px]">
+                
+                <!-- 左側：Logo與標題 -->
+                <div class="flex items-center gap-5">
+                    <button onclick="toggleSidebar()" class="md:hidden text-white text-2xl w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-full transition">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <img src="https://i.postimg.cc/fT2sQW09/1.png" class="w-10 h-10 md:w-14 md:h-14 object-cover rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/10 hidden sm:block" alt="TONY Studio">
+                    <div class="flex flex-col justify-center">
+                        <h1 class="text-base md:text-2xl font-black tracking-tight leading-none text-white mb-1.5 uppercase">iPAS AI應用規劃師考前衝刺系統</h1>
+                        <p class="text-[9px] md:text-[11px] text-gray-400 font-bold tracking-[0.3em] uppercase">TONY YANG MASTER CLASS</p>
+                    </div>
+                </div>
+                
+                <!-- 右側：功能區塊 -->
+                <div class="flex items-center gap-4 md:gap-6">
+                    
+                    <!-- Admin 按鈕 -->
+                    <button id="adminBtn" onclick="window.openAdminDashboard()" class="hidden bg-yellow-500 hover:bg-yellow-400 text-black px-4 py-2 rounded-xl text-xs font-black transition-all shadow-lg items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-crown"></i> <span class="hidden md:inline">管理後台</span>
+                    </button>
+
+                    <!-- 顧問 Profile -->
+                    <button onclick="openModal('bioModal')" class="text-xs font-black text-gray-300 hover:text-white transition-colors flex items-center gap-3 md:px-4 py-2 rounded-full hover:bg-white/10 border border-transparent md:border-white/10 shrink-0 active:scale-95">
+                        <img src="https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg" class="w-8 h-8 md:w-10 md:h-10 object-cover rounded-full border-2 border-indigo-500 shadow-sm" alt="TONY老師">
+                        <span class="hidden xl:block tracking-widest uppercase">Consultant Profile</span>
+                    </button>
+
+                    <div class="hidden md:block h-10 w-[1px] bg-gray-800"></div>
+                    
+                    <div class="flex flex-col items-end shrink-0">
+                        <div class="text-[10px] text-emerald-400 font-bold mb-1.5 flex items-center gap-1.5 hidden md:flex">
+                            <i class="fa-solid fa-circle text-[8px]"></i> <span id="currentUserEmail">User</span>
+                        </div>
+                        <div class="flex items-center gap-2 md:gap-3">
+                            
+                            <!-- 🌟 極致吸睛的 API 金鑰輸入區 -->
+                            <div id="apiInputContainer" class="flex items-center gap-2 bg-indigo-900/50 border border-indigo-400 p-1.5 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.4)] relative group transition-all duration-300 w-[200px] md:w-[320px]">
+                                <!-- 動態呼吸燈 -->
+                                <div class="absolute -top-1.5 -right-1.5 flex h-4 w-4" id="apiPingAnimation">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-4 w-4 bg-yellow-500 border border-[#0a0a0a]"></span>
+                                </div>
+                                
+                                <i id="apiKeyIcon" class="fa-solid fa-key text-yellow-400 ml-2 drop-shadow-md"></i>
+                                <input type="password" id="apiKeyHeaderInput" class="w-full bg-transparent border-none px-1 py-1 text-[11px] md:text-sm text-white placeholder-indigo-200 font-bold focus:ring-0 outline-none" placeholder="👉 請先輸入 API 金鑰解鎖">
+                                
+                                <button id="verifyApiKeyBtn" onclick="window.saveApiKeyFromHeader()" class="bg-gradient-to-r from-yellow-500 to-yellow-400 hover:from-yellow-400 hover:to-yellow-300 text-slate-900 px-3 md:px-4 py-1.5 rounded-lg text-[10px] md:text-xs font-black transition-all shadow-md active:scale-95 whitespace-nowrap">
+                                    驗證啟動
+                                </button>
+                            </div>
+
+                            <!-- 登出按鈕 -->
+                            <button onclick="window.handleLogout()" class="bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white px-3 py-2 md:py-2.5 rounded-xl text-xs font-black transition-colors shadow-sm flex items-center justify-center border border-slate-700" title="登出系統">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden relative">
+            <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-40 hidden md:hidden transition-opacity"></div>
+            <nav id="sidebar" class="fixed md:relative inset-y-0 left-0 w-[360px] bg-white border-r border-slate-200 flex flex-col flex-shrink-0 overflow-y-auto custom-scrollbar z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.03)]">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-8 border-b border-slate-100 pb-4">
+                        <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] pl-1">Knowledge Framework</p>
+                        <button onclick="toggleSidebar()" class="md:hidden text-white bg-slate-900 hover:bg-black w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                            <svg class="btn-close-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <button onclick="navTo('home')" id="nav-home" class="nav-item w-full text-left text-[18px] py-4 px-5 rounded-2xl text-slate-800 hover:bg-slate-50 font-black flex items-center gap-4 mb-8">
+                            <i class="fa-solid fa-compass text-indigo-500 text-xl"></i> 產品定位與地圖
+                        </button>
+
+                        <div class="mb-6">
+                            <div class="flex items-center gap-3 px-3 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-[14px] font-black">01</span>
+                                <span class="text-[12px] font-black text-slate-400 uppercase tracking-widest">數據處理與統計</span>
+                            </div>
+                            <button onclick="navTo('ch1')" id="nav-ch1" class="nav-item w-full text-left text-[17px] py-4 px-5 rounded-xl text-slate-800 hover:bg-slate-50 font-bold pl-14 leading-relaxed">
+                                DIKW、資料處理與統計基礎
+                            </button>
+                        </div>
+
+                        <!-- 🌟 核心擴編：傳統機器學習與評估指標 -->
+                        <div class="mb-6">
+                            <div class="flex items-center gap-3 px-3 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-[14px] font-black">02</span>
+                                <span class="text-[12px] font-black text-slate-400 uppercase tracking-widest">傳統機器學習演算法</span>
+                            </div>
+                            <button onclick="navTo('ch2')" id="nav-ch2" class="nav-item w-full text-left text-[17px] py-4 px-5 rounded-xl text-slate-800 hover:bg-slate-50 font-bold pl-14 leading-relaxed">
+                                機器學習核心演算法與評估指標
+                            </button>
+                        </div>
+
+                        <div class="mb-6">
+                            <div class="flex items-center gap-3 px-3 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-[14px] font-black">03</span>
+                                <span class="text-[12px] font-black text-slate-400 uppercase tracking-widest">深度學習與生成式 AI</span>
+                            </div>
+                            <button onclick="navTo('ch3')" id="nav-ch3" class="nav-item w-full text-left text-[17px] py-4 px-5 rounded-xl text-slate-800 hover:bg-slate-50 font-bold pl-14 leading-relaxed">
+                                神經網路、NLP 與生成式模型
+                            </button>
+                        </div>
+
+                        <div class="mb-6">
+                            <div class="flex items-center gap-3 px-3 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-[14px] font-black">04</span>
+                                <span class="text-[12px] font-black text-slate-400 uppercase tracking-widest">模型優化與前沿戰略</span>
+                            </div>
+                            <button onclick="navTo('ch4')" id="nav-ch4" class="nav-item w-full text-left text-[17px] py-4 px-5 rounded-xl text-slate-800 hover:bg-slate-50 font-bold pl-14 leading-relaxed">
+                                效能調參、XAI 可解釋性與 Agent
+                            </button>
+                        </div>
+
+                        <div class="mb-10">
+                            <div class="flex items-center gap-3 px-3 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-[14px] font-black">05</span>
+                                <span class="text-[12px] font-black text-slate-400 uppercase tracking-widest">導入、風險與治理</span>
+                            </div>
+                            <button onclick="navTo('ch5')" id="nav-ch5" class="nav-item w-full text-left text-[17px] py-4 px-5 rounded-xl text-slate-800 hover:bg-slate-50 font-bold pl-14 leading-relaxed">
+                                AI 導入流程、風險管理與治理
+                            </button>
+                        </div>
+
+                        <!-- 115 Future -->
+                        <div class="bg-[#0f172a] p-6 rounded-[2rem] shadow-xl overflow-hidden relative border-t-[4px] border-[#fbbf24] group">
+                            <div class="absolute right-0 bottom-0 opacity-10"><i class="fa-solid fa-chart-line text-7xl transform translate-x-4 translate-y-4 text-white"></i></div>
+                            <div class="flex items-center gap-3 mb-4 px-1 relative z-10">
+                                <span class="w-8 h-8 rounded bg-[#fbbf24] text-black flex items-center justify-center text-[12px] font-black">115</span>
+                                <h3 class="text-[14px] font-black text-[#fbbf24] tracking-widest uppercase">前沿命題趨勢預測</h3>
+                            </div>
+                            <button onclick="navTo('future')" id="nav-future" class="nav-item w-full text-left text-[17px] py-4 px-4 rounded-2xl hover:bg-slate-800 text-white font-black flex items-center justify-between transition-all relative z-10">
+                                <span>推演 115 年最新戰場</span>
+                                <span class="text-red-400 group-hover:animate-pulse"><i class="fa-solid fa-fire text-xl"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-auto p-8 bg-white border-t border-slate-100">
+                    <button onclick="navTo('rag-training')" id="nav-rag-training" class="nav-item w-full bg-[#4f46e5] text-white hover:bg-[#4338ca] py-5 rounded-2xl font-black text-[16px] transition-all shadow-xl flex items-center justify-center gap-3 active:scale-95">
+                        <i class="fa-solid fa-briefcase text-white"></i> <span>AI 顧問案例庫 (預測版)</span>
+                    </button>
+                </div>
+            </nav>
+
+            <main class="flex-1 overflow-y-auto px-6 py-10 sm:px-12 md:px-20 lg:px-32 relative scroll-smooth custom-scrollbar w-full flex flex-col justify-between" id="mainContent">
+                <!-- Javascript will inject templates here -->
+            </main>
+        </div>
+
+        <!-- 🌟 TONY AI 助教 (Floating Chat) -->
+        <div class="fixed bottom-8 right-8 md:right-10 z-[100] flex flex-col items-end pointer-events-none">
+            <div id="chatWindow" class="hidden w-[90vw] sm:w-[450px] max-h-[75vh] md:max-h-[80vh] md:h-[750px] bg-white rounded-[2.5rem] shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] border border-slate-200 mb-6 overflow-hidden flex flex-col transform transition-all pointer-events-auto relative">
+                <div class="bg-[#0f172a] p-6 flex justify-between items-center border-b border-slate-800 shrink-0 relative z-50">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img src="https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg" class="w-12 h-12 object-cover rounded-full shadow-lg border-2 border-indigo-400" alt="TONY助教">
+                            <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-[#0f172a] rounded-full shadow-sm"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-[16px] text-white tracking-wide">TONY 老師的 AI 助教</h3>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-0.5">RAG-Powered Professional Mentor</p>
+                        </div>
+                    </div>
+                    <button onclick="window.toggleChat()" class="text-white bg-slate-800 hover:bg-slate-700 w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg pointer-events-auto cursor-pointer">
+                        <svg class="btn-close-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:1.2rem;height:1.2rem;"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                
+                <!-- 🌟 動態注入對話的容器 -->
+                <div id="chatMessages" class="flex-1 p-6 md:p-8 overflow-y-auto custom-scrollbar space-y-6 bg-slate-50/60 text-[15px] relative z-10">
+                </div>
+
+                <div class="p-5 bg-white border-t border-slate-100 shrink-0 relative z-50">
+                    <div class="relative flex items-center bg-slate-100 rounded-2xl border border-slate-200 focus-within:bg-white focus-within:border-[#4f46e5] focus-within:ring-4 focus-within:ring-indigo-50 transition-all p-1.5">
+                        <!-- 🌟 乾淨純潔的提示文字 -->
+                        <textarea id="chatInput" rows="1" class="w-full bg-transparent border-none focus:ring-0 px-4 py-3 text-[14px] md:text-[15px] resize-none font-bold text-slate-700 placeholder-slate-400" placeholder="詢問 AI 風險管理、調參或 p-value..."></textarea>
+                        <button onclick="window.sendMessage()" class="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center hover:bg-[#4f46e5] transition-all shadow-xl active:scale-90 shrink-0"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="window.toggleChat()" class="w-16 h-16 md:w-20 md:h-20 rounded-full shadow-[0_15px_35px_rgba(0,0,0,0.4)] flex items-center justify-center hover:scale-110 transition-all border-[3px] border-indigo-400 pointer-events-auto overflow-hidden bg-white p-0 group cursor-pointer relative z-[100]">
+                <img src="https://i.postimg.cc/fT2sQW09/1.png" class="w-full h-full object-cover transition-transform group-hover:scale-110" alt="TONY AI 助教">
+            </button>
+        </div>
+    </div> <!-- End of appView -->
+
+    <!-- UI Message Modal -->
+    <div id="messageModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[200] hidden flex items-center justify-center p-5 opacity-0 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-sm w-full p-10 text-center border border-slate-200 transform transition-transform scale-95" id="msgModalInner">
+            <div id="msgIconContainer" class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner"><i id="msgIcon" class="fa-solid fa-bell"></i></div>
+            <h3 class="text-2xl font-black text-slate-900 mb-3 tracking-tighter" id="msgModalTitle">系統提示</h3>
+            <p class="text-[16px] text-slate-600 mb-10 font-medium leading-relaxed" id="msgModalText">訊息內容</p>
+            <button id="msgBtn" onclick="window.closeMessage()" class="w-full bg-black text-white py-5 rounded-2xl font-black hover:bg-[#4f46e5] transition-all shadow-xl active:scale-95">我了解了</button>
+        </div>
+    </div>
+
+    <!-- UI Confirm Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[250] hidden flex items-center justify-center p-5 opacity-0 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-sm w-full p-10 text-center border border-slate-200 transform transition-transform scale-95" id="confirmModalInner">
+            <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner"><i class="fa-solid fa-circle-question"></i></div>
+            <h3 class="text-2xl font-black text-slate-900 mb-3 tracking-tighter" id="confirmModalTitle">確認操作</h3>
+            <p class="text-[16px] text-slate-600 mb-10 font-medium leading-relaxed" id="confirmModalText">訊息內容</p>
+            <div class="flex gap-4">
+                <button onclick="window.closeConfirm()" class="flex-1 bg-slate-200 text-slate-700 py-4 rounded-2xl font-black hover:bg-slate-300 transition-all shadow-sm active:scale-95">取消</button>
+                <button id="confirmBtn" class="flex-1 bg-amber-500 text-white py-4 rounded-2xl font-black hover:bg-amber-400 transition-all shadow-xl active:scale-95">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyword RAG Modal -->
+    <div id="keywordModal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[200] hidden flex items-center justify-center p-5 opacity-0 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh] border border-slate-200">
+            <div class="p-8 px-12 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10 shrink-0">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-xl"><i class="fa-solid fa-bolt text-2xl"></i></div>
+                    <div>
+                        <p class="text-[12px] font-black text-slate-400 uppercase tracking-[0.3em] mb-1">RAG Master Insight</p>
+                        <h3 class="font-black text-slate-900 text-3xl tracking-tight leading-none" id="kwTitleText">智能解析</h3>
+                    </div>
+                </div>
+                <button onclick="window.closeModal('keywordModal')" class="text-white bg-slate-900 hover:bg-black transition w-12 h-12 rounded-full flex items-center justify-center shadow-2xl">
+                    <svg class="btn-close-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="ragLoader" class="bg-indigo-50 px-12 py-5 text-sm font-black flex justify-center items-center gap-4 hidden border-b border-indigo-100 shrink-0 text-indigo-700">
+                <i class="fa-solid fa-circle-notch fa-spin text-2xl"></i>
+                <span>正在檢索 TONY 老師的「旗艦級考點知識庫」進行深度推演...</span>
+            </div>
+            <div class="p-12 lg:px-20 overflow-y-auto custom-scrollbar markdown-body bg-white flex-1" id="kwContent"></div>
+            <!-- 🌟 RAG 解析專屬的工具列 (複製/匯出) -->
+            <div id="kwActionToolbar" class="hidden p-6 bg-slate-50 border-t border-slate-200 flex justify-end gap-4 shrink-0 mt-auto">
+                <button onclick="window.copyKwContent()" class="px-6 py-3 bg-white border-2 border-slate-200 hover:bg-slate-100 text-slate-700 rounded-xl text-sm font-black transition shadow-sm active:scale-95 flex items-center gap-2"><i class="fa-regular fa-copy"></i> 複製內容</button>
+                <button onclick="window.exportKwToWord()" class="px-6 py-3 bg-blue-50 border-2 border-blue-200 text-blue-700 hover:bg-blue-100 rounded-xl text-sm font-black transition shadow-sm active:scale-95 flex items-center gap-2"><i class="fa-solid fa-file-word"></i> 儲存 Word</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[150] hidden flex items-center justify-center p-5 opacity-0 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[85vh] border border-slate-200">
+            <div class="p-8 px-10 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10 shrink-0">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xl"><i class="fa-solid fa-clock-rotate-left text-2xl"></i></div>
+                    <div>
+                        <p class="text-[12px] font-black text-slate-400 uppercase tracking-[0.3em] mb-1">Local Storage</p>
+                        <h3 class="font-black text-slate-900 text-3xl tracking-tight leading-none">歷史案例紀錄</h3>
+                    </div>
+                </div>
+                <button onclick="window.closeModal('historyModal')" class="text-white bg-slate-900 hover:bg-black transition w-12 h-12 rounded-full flex items-center justify-center shadow-2xl">
+                    <svg class="btn-close-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto custom-scrollbar flex-1 bg-slate-50" id="historyList">
+                <!-- JS 動態渲染歷史紀錄 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bio Modal: 完整簡介 -->
+    <div id="bioModal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[200] hidden flex items-center justify-center p-5 opacity-0 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]">
+            <div class="p-8 pb-0 flex justify-between items-center shrink-0">
+                <span class="text-[12px] font-black tracking-[0.3em] text-slate-400 uppercase">Lead Master Consultant</span>
+                <button onclick="window.closeModal('bioModal')" class="text-white bg-slate-900 hover:bg-black w-10 h-10 rounded-full flex items-center justify-center transition shadow-xl">
+                    <svg class="btn-close-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="px-10 pb-12 text-center flex-1 overflow-y-auto custom-scrollbar">
+                <img src="https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg" class="w-40 h-40 object-cover mx-auto mb-6 shadow-2xl border-4 border-white rounded-full" alt="TONY老師">
+                <h2 class="font-black text-3xl text-slate-900 mb-2 tracking-tighter">TONY 楊文澤</h2>
+                <p class="text-[#4f46e5] font-black text-[16px] mb-8 uppercase tracking-widest bg-indigo-50 inline-block px-4 py-1 rounded-full">AI 應用規劃師導師</p>
+                <div class="text-left space-y-8 text-[15px] text-slate-600 leading-relaxed">
+                    <div class="bg-slate-50 p-6 rounded-[2rem] border border-slate-100 shadow-inner">
+                        <p class="italic text-slate-800 font-medium">「致力於將深厚的品牌行銷經驗與最新的生成式 AI 科技結合，協助企業與創業者突破困境，創新發展。擁有超過 14 年上市公司企業發言人及全球品牌行銷總監經驗，現專注於 AI 工具應用、數位行銷策略與商業模式創新。個性善良、喜歡學習與創新，擁有設計、行銷、商業、創業的豐富實務經驗。」</p>
+                    </div>
+                    
+                    <div class="pl-5 border-l-[4px] border-[#4f46e5]">
+                        <p class="font-black text-slate-900 mb-3 text-[12px] uppercase tracking-[0.2em] text-slate-400">現職 Current</p>
+                        <ul class="space-y-2 font-bold text-slate-800">
+                            <li>✦ 龍華科大 數位行銷講師</li>
+                            <li>✦ 智策慧 品牌行銷科技顧問</li>
+                            <li>✦ 專職 AI 導師與企業數位轉型顧問</li>
+                        </ul>
+                    </div>
+
+                    <div class="pl-5 border-l-[4px] border-indigo-400">
+                        <p class="font-black text-slate-900 mb-3 text-[12px] uppercase tracking-[0.2em] text-slate-400">學歷 Education</p>
+                        <ul class="space-y-2 font-bold text-slate-800">
+                            <li>✦ 台大 EMBA 商學組</li>
+                            <li>✦ 美國 Arizona State University 互動多媒體設計</li>
+                            <li>✦ 北科大 工業設計</li>
+                        </ul>
+                    </div>
+
+                    <div class="pl-5 border-l-[4px] border-red-500">
+                        <p class="font-black text-slate-900 mb-3 text-[12px] uppercase tracking-[0.2em] text-slate-400">經歷 Experience</p>
+                        <ul class="space-y-2 font-bold text-slate-800">
+                            <li>✦ 2026「輔導中藥商產業精進管理計畫」專家委員 <span class="text-red-500 text-[10px] font-black bg-red-100 px-1 rounded">NEW</span></li>
+                            <li>✦ 脈動心聯股份有限公司 創辦人暨執行長</li>
+                            <li>✦ 宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                        </ul>
+                    </div>
+
+                    <div class="pl-5 border-l-[4px] border-yellow-500">
+                        <p class="font-black text-slate-900 mb-3 text-[12px] uppercase tracking-[0.2em] text-slate-400">專家授課經歷</p>
+                        <ul class="space-y-2 font-bold text-slate-800">
+                            <li>✦ iPAS AI應用規劃師初級鑑定考試 輔導教師 <span class="text-red-500 text-[10px] font-black bg-red-100 px-1 rounded">NEW</span></li>
+                            <li>✦ CPC 生產力中心 經營管理顧問師班 講師</li>
+                            <li>✦ 台大 EMBA / 長榮 EMBA / 北科大 業師</li>
+                            <li>✦ 2021/2024/2025 T大使與產業尖兵 講師</li>
+                            <li>✦ 2025 新光人壽 AI 工具應用 企業內訓講師</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 📚 TEMPLATES (包含擴編的 Ch2 機器學習章節) -->
+    <!-- ========================================== -->
+    
+    <template id="tpl-home">
+        <div class="fade-in max-w-6xl mx-auto pb-8 w-full flex-1">
+            <div class="bg-[#0a0a0a] rounded-[3rem] p-12 md:p-24 text-white shadow-2xl mb-16 relative overflow-hidden flex flex-col justify-center border-b-[8px] border-[#ef4444]">
+                <div class="absolute right-0 top-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-800/40 via-black to-black opacity-95 pointer-events-none"></div>
+                <div class="relative z-10 max-w-4xl">
+                    <span class="inline-flex items-center gap-3 py-2 px-5 rounded-lg bg-white/10 text-white text-[12px] font-black tracking-[0.4em] mb-10 uppercase border border-white/20">
+                        <i class="fa-solid fa-crown text-yellow-400"></i> 2026 iPAS Flagship System
+                    </span>
+                    <h1 class="text-5xl md:text-8xl font-black mb-10 tracking-tighter text-white leading-[1.1]">
+                        iPAS AI應用規劃師<br>
+                        <span class="text-yellow-400 text-6xl md:text-9xl mt-4 block">考前衝刺系統</span>
+                    </h1>
+                    <p class="text-slate-300 text-xl md:text-3xl leading-relaxed font-medium mb-12">
+                        歡迎來到 TONY 老師為您量身打造的專屬智庫。這裡不僅濃縮了從「數據治理」到「AI 導入與風險控管」的 iPAS 考照精華，更首創「動態 RAG 推論引擎」與「實戰案例生成」輔助您的備考。我們的目標不只是幫您高分取證，更要為您裝備企業級 AI 顧問的戰略視野與落地實務能力！
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mb-16 w-full">
+                <h2 class="text-4xl font-black text-slate-900 mb-16">TONY 老師的推論力養成三步曲</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 justify-center items-stretch text-left">
+                    <div class="bg-[#0f172a] p-12 rounded-[2.5rem] border border-slate-800 shadow-2xl hover:shadow-indigo-500/20 transition-all group">
+                        <span class="text-slate-400 font-black text-sm mb-6 block uppercase tracking-widest group-hover:text-indigo-400 transition-colors">Step 01. Framework</span>
+                        <h4 class="font-black text-white mb-6 text-2xl bg-transparent border-none p-0">鞏固全域技術架構</h4>
+                        <p class="text-[17px] text-slate-400 leading-relaxed font-medium">深入閱讀左側 Ch1 到 Ch5，將企業 AI 導入流程、機器學習評估指標與 AI 治理框架深深印在腦海中。</p>
+                    </div>
+                    <div class="bg-[#0f172a] p-12 rounded-[2.5rem] border border-slate-800 shadow-2xl hover:shadow-indigo-500/20 transition-all lg:transform lg:-translate-y-4 group">
+                        <span class="text-slate-400 font-black text-sm mb-6 block uppercase tracking-widest group-hover:text-indigo-400 transition-colors">Step 02. RAG Insight</span>
+                        <h4 class="font-black text-white mb-6 text-2xl bg-transparent border-none p-0">藍字點讀與動態推論</h4>
+                        <p class="text-[17px] text-slate-400 leading-relaxed font-medium">遇到藍色關鍵字，立即點擊！讓 RAG 引擎為您進行 p-value、NIST AI RMF 治理框架的深度白話解析。</p>
+                    </div>
+                    <div class="bg-[#0f172a] p-12 rounded-[2.5rem] border border-slate-800 shadow-2xl hover:shadow-yellow-500/20 transition-all lg:transform lg:-translate-y-8 group">
+                        <span class="text-yellow-400 font-black text-sm mb-6 block uppercase tracking-widest">Step 03. Future Case</span>
+                        <h4 class="font-black text-white mb-6 text-2xl bg-transparent border-none p-0">萃取未來實戰案例</h4>
+                        <p class="text-[17px] text-slate-400 leading-relaxed font-medium text-left">進入案例庫，由 AI 結合 POC 流程與 NLP 技術，產出兼顧風險管理與商業價值的落地解決方案。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ch1">
+        <div class="fade-in markdown-body max-w-5xl mx-auto py-10 flex-1">
+            <span class="text-[#4f46e5] font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Chapter 1 : Data Processing & Statistical Foundations</span>
+            <h2>DIKW 模型、資料處理與分析、統計學精華</h2>
+            
+            <div class="glass-card mt-10">
+                <h3><i class="fa-solid fa-pyramid text-indigo-500"></i> 1. 資料價值的淬鍊：<span class="keyword" data-term="DIKW 模型">DIKW 模型</span></h3>
+                <p>AI 規劃師必須理解資料如何一路升級為具備商業價值的智慧。這是 AI 專案商業落地的核心邏輯：</p>
+                <div class="bg-slate-50 p-10 rounded-[2rem] border border-slate-200 my-8 shadow-inner">
+                    <ul class="mb-0 space-y-6">
+                        <li><strong>D - <span class="keyword" data-term="Data 數據">Data (數據)</span></strong>：未經處理的原始事實與客觀記錄（如：$X_j = 100, Y = 200$, "Rain"）。</li>
+                        <li><strong>I - <span class="keyword" data-term="Information 資訊">Information (資訊)</span></strong>：為數據賦予上下文與意義（如：昨天的營業額為 100 萬，今天是 200 萬，今天下雨）。</li>
+                        <li><strong>K - <span class="keyword" data-term="Knowledge 知識">Knowledge (知識)</span></strong>：從資訊中發現規律與模式（如：透過歷史資料分析，發現只要下雨天，週末的營業額通常比平日高出 2 倍）。</li>
+                        <li><strong>W - <span class="keyword" data-term="Wisdom 智慧">Wisdom (智慧)</span></strong>：基於知識做出預測與決策（如：基於氣象預報的降雨機率，AI 系統自動建議下週末提早增加 30% 的外送人力與備貨）。</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-filter text-indigo-500"></i> 2. 全生命週期：<span class="keyword" data-term="資料處理與分析管線">資料處理與分析管線 (Data Pipeline)</span></h3>
+                <p>業界常說「垃圾進，垃圾出 (Garbage In, Garbage Out)」。在企業實務中，從原始數據到可用的 AI 模型特徵，必須經歷嚴謹的 <strong>資料處理與分析 (Data Processing and Analysis)</strong> 流程：</p>
+                <div class="bg-indigo-50 p-10 rounded-[2rem] border border-indigo-100 my-8 shadow-sm">
+                    <ul class="space-y-6 mb-0">
+                        <li><strong><span class="keyword" data-term="數據採集與儲存">Step 1: 數據採集與儲存 (Data Ingestion & Storage)</span></strong>：從內部 CRM、外部 API 收集結構化與非結構化數據，儲存於資料湖 (Data Lake) 或資料倉儲 (Data Warehouse) 中，並確保符合 <strong>5V</strong> (Volume, Velocity, Variety, Veracity, Value) 原則。</li>
+                        <li><strong><span class="keyword" data-term="數據清洗">Step 2: 數據清洗 (Data Cleaning)</span></strong>：
+                            <ul class="mt-2 space-y-2">
+                                <li><strong><span class="keyword" data-term="遺失值處理">遺失值處理 (Missing Values)</span></strong>：對於變數 $X_j$，其遺失值常被替換為平均值： $\bar{X}_j = \frac{1}{N_j} \sum_{k=1}^{N_j} X_{kj}$，其中 $N_j$ 是 $X_j$ 的非遺失值數量；類別型則使用「眾數」。高階做法可使用 KNN 插補法 (Imputation)。</li>
+                                <li><strong><span class="keyword" data-term="異常值檢測">異常值檢測 (Outlier Detection)</span></strong>：利用 <strong>箱形圖 (Boxplot)</strong> 或 <strong><span class="keyword" data-term="Z-Score">Z-Score</span></strong> 找出偏離平均值超過 3 個標準差的極端值（$|Z| > 3$）。需判斷是「雜訊」還是「關鍵信號」（如盜刷）。</li>
+                                <li><strong>一致性檢查</strong>：處理重複數據 (Duplicates) 與不一致的類別編碼。</li>
+                            </ul>
+                        </li>
+                        <li><strong><span class="keyword" data-term="EDA 探索性數據分析">Step 3: 探索性數據分析 (EDA)</span></strong>：利用視覺化工具與統計學，初步了解資料的分佈狀態與特徵間的相關性 (Correlation)。</li>
+                        <li><strong><span class="keyword" data-term="特徵工程">Step 4: 特徵工程 (Feature Engineering)</span></strong>：包含特徵萃取、特徵選擇（如剔除高度共線性的特徵）以及特徵轉換（如 Z-Score 標準化、One-hot 編碼）。</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-chart-line text-indigo-500"></i> 3. 規劃師必備的統計分析基礎</h3>
+                <p>在 EDA 與特徵選擇階段，我們高度依賴統計學來理解數據面貌：</p>
+                <ul class="space-y-6">
+                    <li><strong><span class="keyword" data-term="描述性統計">描述性統計 (Descriptive Statistics)</span></strong>：用來描述現有資料的宏觀特徵。
+                        <ul class="mt-2">
+                            <li><strong>集中趨勢</strong>：平均值 ($\mu$)、中位數 (Median)、眾數 (Mode)。</li>
+                            <li><strong>離散程度</strong>：變異數 ($\sigma^2$)、<strong><span class="keyword" data-term="標準差">標準差 ($\sigma$)</span></strong>、全距。標準差越大，代表資料越分散。</li>
+                        </ul>
+                    </li>
+                    <li><strong><span class="keyword" data-term="推論性統計">推論性統計 (Inferential Statistics)</span></strong>：從小樣本去推論、預測母體特徵的技術。
+                        <ul class="mt-2">
+                            <li><strong><span class="keyword" data-term="假設檢定">假設檢定 (Hypothesis Testing)</span></strong>：用來驗證特徵與目標預測變數之間是否存在真實的關聯。</li>
+                            <li><strong><span class="keyword" data-term="p-value">p-value (p值)</span> 的判斷</strong>：這是考題的靈魂。p-value 代表「如果虛無假設為真，觀察到當前結果的機率」。在實務上，當 <strong>p < 0.05</strong> 時，我們認為該結果「具備統計顯著性 (Statistical Significance)」，意味著該特徵對預測目標有實質影響，應該被保留在模型中。</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3><i class="fa-solid fa-sliders text-indigo-500"></i> 4. 關鍵特徵工程技術細節</h3>
+                <p>特徵轉換是將數據轉化為神經網路容易吸收的格式：</p>
+                <ul class="space-y-4">
+                    <li><strong><span class="keyword" data-term="Z-Score">Z-Score (標準化 Standardization)</span></strong>：將數據轉換為「平均值為 0、標準差為 1」的分佈。其公式為 $Z = \frac{X - \mu}{\sigma}$。核心目的是消除不同特徵間的單位尺度差異，防止數值極大的特徵主導了神經網路的權重。</li>
+                    <li><strong><span class="keyword" data-term="Min-Max 正規化">Min-Max 正規化 (Normalization)</span></strong>：將數值等比例縮放到 $[0, 1]$ 區間。公式為 $X_{norm} = \frac{X - X_{min}}{X_{max} - X_{min}}$。</li>
+                    <li><strong><span class="keyword" data-term="One-hot 編碼">One-hot 編碼 (獨熱編碼)</span></strong>：處理無序的類別型資料（如：顏色）。將其轉為獨立的二進位向量，防範模型錯誤地將類別賦予大小排序。</li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ch2">
+        <div class="fade-in markdown-body max-w-5xl mx-auto py-10 flex-1">
+            <span class="text-[#4f46e5] font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Chapter 2 : Machine Learning Algorithms & Evaluation Metrics</span>
+            <h2>機器學習核心演算法與評估指標</h2>
+            
+            <div class="glass-card mt-10">
+                <h3><i class="fa-solid fa-brain text-indigo-500"></i> 1. 機器學習三大基石</h3>
+                <p>AI 的核心是「讓機器從數據中尋找規律」。這三大流派定義了模型學習的本質：</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                    <div class="bg-indigo-50 p-6 rounded-[2rem] border border-indigo-100 shadow-sm hover:-translate-y-1 transition-transform">
+                        <h4 class="mt-0 font-black text-lg text-indigo-900 p-0 bg-transparent border-none">監督式學習 (Supervised)</h4>
+                        <p class="text-[14px] font-bold text-slate-700 mb-2">資料具備「明確標籤」。模型學習輸入特徵 $X$ 到輸出標籤 $Y$ 的映射關係 $P(Y|X)$。</p>
+                        <ul class="space-y-1 mb-0 text-[13px]">
+                            <li>🎯 <strong>分類 (Classification)</strong>：預測離散類別 (如垃圾信件)。</li>
+                            <li>📈 <strong>迴歸 (Regression)</strong>：預測連續數值 (如房價預測)。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-6 rounded-[2rem] border border-emerald-100 shadow-sm hover:-translate-y-1 transition-transform">
+                        <h4 class="mt-0 font-black text-lg text-emerald-900 p-0 bg-transparent border-none">非監督式學習 (Unsupervised)</h4>
+                        <p class="text-[14px] font-bold text-slate-700 mb-2">資料「無標籤」。讓演算法自行發掘隱藏的底層分佈與數據結構。</p>
+                        <ul class="space-y-1 mb-0 text-[13px]">
+                            <li>🧩 <strong>分群 (Clustering)</strong>：如 K-Means 客群分析。</li>
+                            <li>📉 <strong>降維 (Reduction)</strong>：如 PCA 主成分分析，用於壓縮特徵。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-rose-50 p-6 rounded-[2rem] border border-rose-100 shadow-sm hover:-translate-y-1 transition-transform">
+                        <h4 class="mt-0 font-black text-lg text-rose-900 p-0 bg-transparent border-none">強化學習 (Reinforcement)</h4>
+                        <p class="text-[14px] font-bold text-slate-700 mb-2">無事先準備資料。代理人 (Agent) 透過在環境中嘗試，根據獲得的「獎勵 (Reward)」學習最佳策略。</p>
+                        <p class="text-[13px] font-bold text-slate-600 mb-0">核心演算法為 <strong><span class="keyword" data-term="Q-learning">Q-learning</span></strong>。更新公式如 $Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha [R_{t+1} + \gamma \max_{a} Q(S_{t+1}, a) - Q(S_t, A_t)]$。廣泛應用於自駕車與 AlphaGo。</p>
+                    </div>
+                </div>
+
+                <h3><i class="fa-solid fa-microchip text-indigo-500"></i> 2. 經典機器學習演算法大解密</h3>
+                <p>在導入複雜的深度學習之前，傳統的機器學習演算法往往是許多企業處理「結構化表格數據 (Tabular Data)」的首選。規劃師必須精準掌握其特性：</p>
+                <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200 my-8 shadow-inner overflow-x-auto">
+                    <table class="min-w-full text-left text-[15px] whitespace-nowrap">
+                        <thead class="uppercase tracking-wider border-b-2 border-slate-300 text-slate-600 font-black text-sm">
+                            <tr>
+                                <th scope="col" class="px-6 py-4">演算法名稱</th>
+                                <th scope="col" class="px-6 py-4">核心邏輯與運作機制</th>
+                                <th scope="col" class="px-6 py-4">最佳商業應用場景</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="邏輯迴歸">邏輯迴歸 (Logistic Regression)</span></th>
+                                <td class="px-6 py-4 font-medium text-slate-600">使用 Sigmoid 函數將線性預測值轉換為 $(0, 1)$ 之間的機率值 $P(Y=1|X) = \frac{1}{1+e^{-(w^Tx+b)}}$。</td>
+                                <td class="px-6 py-4 text-slate-700 font-bold">金融信用評分、廣告點擊率預測 (CTR)</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="決策樹">決策樹 (Decision Tree)</span></th>
+                                <td class="px-6 py-4 font-medium text-slate-600">根據特徵的資訊增益 (Information Gain) 或 Gini 不純度進行節點分裂，形成樹狀的 if-else 規則。</td>
+                                <td class="px-6 py-4 text-slate-700 font-bold">醫療診斷輔助、客戶流失規則判定</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="隨機森林">隨機森林 (Random Forest)</span></th>
+                                <td class="px-6 py-4 font-medium text-slate-600">建立多棵獨立的決策樹並進行「多數決 (Voting)」。極大程度降低單一決策樹容易過擬合的風險。</td>
+                                <td class="px-6 py-4 text-slate-700 font-bold">高準確度的商品推薦、庫存預測</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="SVM">支援向量機 (SVM)</span></th>
+                                <td class="px-6 py-4 font-medium text-slate-600">在高維空間中尋找一個超平面，使得不同類別的數據點到這個超平面的「邊界 (Margin) 最大化」。</td>
+                                <td class="px-6 py-4 text-slate-700 font-bold">高維度文本分類、圖像邊界識別</td>
+                            </tr>
+                            <tr class="hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="K-Means">K-Means 分群</span></th>
+                                <td class="px-6 py-4 font-medium text-slate-600">隨機初始化 $K$ 個群心，反覆計算每個數據點與群心的距離並重新分配，直到群心收斂不動為止。</td>
+                                <td class="px-6 py-4 text-slate-700 font-bold">RFM 客戶價值分群、行銷受眾切割</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3><i class="fa-solid fa-scale-balanced text-indigo-500"></i> 3. 模型評估指標與 <span class="keyword" data-term="混淆矩陣">混淆矩陣 (Confusion Matrix)</span></h3>
+                <p>在 AI 導入流程中，僅看「準確率 (Accuracy)」是極度危險的（尤其是當數據極度不平衡時，例如罕見疾病檢測）。我們必須精通基於混淆矩陣衍生出的三大核心指標：</p>
+                <div class="bg-indigo-50 p-8 md:p-10 rounded-[2rem] border border-indigo-100 my-8 shadow-sm">
+                    <ul class="space-y-8 mb-0">
+                        <li>
+                            <div class="flex items-center gap-3 mb-2"><i class="fa-solid fa-bullseye text-indigo-600 text-xl"></i> <strong class="text-xl text-indigo-900 bg-transparent p-0"><span class="keyword" data-term="Precision 精確率">精確率 (Precision)</span></strong></div>
+                            <p class="text-[15px] font-medium text-slate-700">在模型預測為「正樣本 (Positive)」的結果中，有多少比例是「真正的正樣本 (True Positive)」。</p>
+                            <p class="mt-2 font-mono bg-white px-4 py-3 rounded-xl border border-indigo-200 inline-block text-indigo-900 shadow-sm text-lg">$$Precision = \frac{TP}{TP + FP}$$</p>
+                            <p class="mt-3 text-[14.5px] text-slate-600 font-bold border-l-4 border-indigo-400 pl-4 bg-white/50 py-2 rounded-r-lg">💡 商業應用：當「誤報的代價極高」時（例如：將正常郵件誤判為垃圾信件而刪除），我們需要追求極高的 Precision。</p>
+                        </li>
+                        <li>
+                            <div class="flex items-center gap-3 mb-2"><i class="fa-solid fa-magnifying-glass text-indigo-600 text-xl"></i> <strong class="text-xl text-indigo-900 bg-transparent p-0"><span class="keyword" data-term="Recall 召回率">召回率 (Recall / Sensitivity)</span></strong></div>
+                            <p class="text-[15px] font-medium text-slate-700">在所有「真實的正樣本」中，模型成功抓出了多少比例。</p>
+                            <p class="mt-2 font-mono bg-white px-4 py-3 rounded-xl border border-indigo-200 inline-block text-indigo-900 shadow-sm text-lg">$$Recall = \frac{TP}{TP + FN}$$</p>
+                            <p class="mt-3 text-[14.5px] text-slate-600 font-bold border-l-4 border-indigo-400 pl-4 bg-white/50 py-2 rounded-r-lg">💡 商業應用：當「漏報的代價極高」時（例如：漏看一顆癌症腫瘤，或漏抓一筆金融盜刷），我們需要追求極高的 Recall，寧可錯殺一百也不放過一個。</p>
+                        </li>
+                        <li>
+                            <div class="flex items-center gap-3 mb-2"><i class="fa-solid fa-scale-unbalanced text-indigo-600 text-xl"></i> <strong class="text-xl text-indigo-900 bg-transparent p-0"><span class="keyword" data-term="F1-Score">F1-Score</span></strong></div>
+                            <p class="text-[15px] font-medium text-slate-700">Precision 與 Recall 的調和平均數，用於在兩者發生衝突時，取得一個客觀的綜合平衡指標。</p>
+                            <p class="mt-2 font-mono bg-white px-4 py-3 rounded-xl border border-indigo-200 inline-block text-indigo-900 shadow-sm text-lg">$$F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}$$</p>
+                        </li>
+                        <li>
+                            <div class="flex items-center gap-3 mb-2"><i class="fa-solid fa-chart-area text-indigo-600 text-xl"></i> <strong class="text-xl text-indigo-900 bg-transparent p-0"><span class="keyword" data-term="ROC-AUC">AUC-ROC (曲線下面積)</span></strong></div>
+                            <p class="text-[15px] font-medium text-slate-700 mb-0">評估分類器在不同閾值下的整體分類能力。AUC 值越接近 $1$，代表模型區分正負樣本的能力越強、體質越好。</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ch3">
+        <div class="fade-in markdown-body max-w-5xl mx-auto py-10 flex-1">
+            <span class="text-[#4f46e5] font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Chapter 3 : Deep Learning & Generative AI</span>
+            <h2>深度學習、生成式 AI 模型全景與 NLP 技術</h2>
+            
+            <div class="glass-card mt-10">
+                <h3><i class="fa-solid fa-network-wired text-indigo-500"></i> 1. 深度學習：神經網路三大家族</h3>
+                <p>深度學習的核心在於模仿人類大腦的結構，AI 規劃師必須能根據「資料的類型」選擇對應的神經網路架構：</p>
+                <div class="bg-slate-50 p-10 rounded-[2rem] border border-slate-200 my-8 shadow-inner">
+                    <ul class="space-y-8 mb-0">
+                        <li>
+                            <strong class="text-xl text-indigo-700 bg-transparent p-0"><span class="keyword" data-term="ANN">1. ANN (人工神經網路 / DNN)</span></strong>
+                            <p class="mt-2 text-[15px]"><strong>架構特徵</strong>：最基礎的「全連接層 (Fully Connected)」，上一層的每個神經元都與下一層的每個神經元相連，執行 $Y = \sigma(WX + B)$。<br>
+                            <strong>適用場景</strong>：處理結構化的 <strong>表格資料 (Tabular Data)</strong>。若用來處理高解析度影像，會導致參數爆炸與過擬合。</p>
+                        </li>
+                        <li>
+                            <strong class="text-xl text-indigo-700 bg-transparent p-0"><span class="keyword" data-term="CNN">2. CNN (卷積神經網路)</span></strong>
+                            <p class="mt-2 text-[15px]"><strong>架構特徵</strong>：利用「卷積核 (Convolution Kernel)」在數據上滑動提取特徵，搭配池化層 (Pooling) 進行降維。<br>
+                            <strong>適用場景</strong>：專門提取 <strong>空間特徵 (Spatial Features)</strong>。它是 <strong>電腦視覺 (CV)</strong> 的絕對主力，廣泛應用於影像分類、人臉辨識、與自駕車的 YOLO 物件偵測。</p>
+                        </li>
+                        <li>
+                            <strong class="text-xl text-indigo-700 bg-transparent p-0"><span class="keyword" data-term="RNN">3. RNN (循環神經網路)</span></strong>
+                            <p class="mt-2 text-[15px]"><strong>架構特徵</strong>：具備「隱藏狀態 (Hidden State)」能將先前的輸出保留至下一步 $h_t = f(h_{t-1}, x_t)$，形成序列記憶性。<br>
+                            <strong>適用場景</strong>：專精於 <strong>序列數據 (Sequential Data)</strong>，如時間序列預測（股價預測）、語音辨識。但傳統 RNN 在處理長序列時容易面臨「梯度消失 (Vanishing Gradient)」的致命問題。</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> 2. <span class="keyword" data-term="生成式 AI 底層模型">生成式 AI 底層模型大比較</span></h3>
+                <p>有別於傳統機器學習的決策邊界 $P(Y|X)$，生成式 AI 學習的是聯合機率分佈 $P(X,Y)$，進而無中生有。規劃師必須熟悉其底層架構的優劣：</p>
+                <div class="bg-slate-50 p-10 rounded-[2rem] border border-slate-200 my-8 shadow-inner overflow-x-auto">
+                    <table class="min-w-full text-left text-sm whitespace-nowrap">
+                        <thead class="uppercase tracking-wider border-b-2 border-slate-300">
+                            <tr>
+                                <th scope="col" class="px-6 py-4">模型架構</th>
+                                <th scope="col" class="px-6 py-4">運作核心機制</th>
+                                <th scope="col" class="px-6 py-4">優點與缺點</th>
+                                <th scope="col" class="px-6 py-4">代表應用</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="VAE">VAE (變分自編碼器)</span></th>
+                                <td class="px-6 py-4">將輸入壓縮到連續的低維潛在空間 (Latent Space) 後再解碼還原。</td>
+                                <td class="px-6 py-4 text-emerald-600 font-bold">生成多樣性高<br><span class="text-red-500">缺：生成的圖像容易模糊</span></td>
+                                <td class="px-6 py-4">早期的圖像生成、異常檢測</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="GAN">GAN (生成對抗網路)</span></th>
+                                <td class="px-6 py-4">「生成器」與「判別器」的零和博弈。生成器造假，判別器抓假，互相進化。</td>
+                                <td class="px-6 py-4 text-emerald-600 font-bold">圖像逼真度極高、速度快<br><span class="text-red-500">缺：訓練不穩定，易模式崩潰</span></td>
+                                <td class="px-6 py-4">DeepFake 換臉、高畫質圖像生成</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="Diffusion">Diffusion (擴散模型)</span></th>
+                                <td class="px-6 py-4">先對圖像逐步加入馬可夫鏈雜訊直到純雜訊，再訓練神經網路「去噪 (Denoise)」還原。</td>
+                                <td class="px-6 py-4 text-emerald-600 font-bold">品質極致完美、控制力強<br><span class="text-red-500">缺：推理與計算成本極高、耗時</span></td>
+                                <td class="px-6 py-4">Midjourney, Stable Diffusion, Sora</td>
+                            </tr>
+                            <tr class="hover:bg-white transition-colors">
+                                <th scope="row" class="px-6 py-4 font-black text-indigo-700"><span class="keyword" data-term="Transformer">Transformer</span></th>
+                                <td class="px-6 py-4">基於自注意力機制 (Self-Attention) 平行處理序列資料，捕捉長距離上下文依賴。</td>
+                                <td class="px-6 py-4 text-emerald-600 font-bold">文本理解與生成能力霸主<br><span class="text-red-500">缺：訓練需海量數據與龐大算力</span></td>
+                                <td class="px-6 py-4">ChatGPT, Claude, Gemini</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3><i class="fa-solid fa-toolbox text-indigo-500"></i> 3. <span class="keyword" data-term="市面主流生成式 AI 工具比較">主流生成式 AI 工具應用矩陣</span></h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-8">
+                    <!-- 文本生成領域 -->
+                    <div class="bg-white p-8 rounded-[2rem] border-2 border-blue-100 shadow-md">
+                        <h4 class="mt-0 font-black text-blue-800 border-none bg-transparent p-0 mb-4">✍️ 文本與邏輯生成 (Text-to-Text)</h4>
+                        <ul class="space-y-4 text-[15px]">
+                            <li><strong>ChatGPT (OpenAI)</strong>：最全能的助手。生態系最完整，GPT-4 具備極強的推理與程式碼編寫能力，適合複雜對話互動與 API 串接。</li>
+                            <li><strong>Claude (Anthropic)</strong>：文字工作者的首選。語氣最自然、最不易產生幻覺。具備超大上下文視窗 (Context Window)，適合處理長篇論文分析。</li>
+                            <li><strong>Gemini (Google)</strong>：原生多模態霸主。能直接吃圖片、影片並與 Google Workspace 深度整合。</li>
+                        </ul>
+                    </div>
+                    <!-- 圖像與影音領域 -->
+                    <div class="bg-white p-8 rounded-[2rem] border-2 border-purple-100 shadow-md">
+                        <h4 class="mt-0 font-black text-purple-800 border-none bg-transparent p-0 mb-4">🎨 圖像與影音生成 (Multimodal)</h4>
+                        <ul class="space-y-4 text-[15px]">
+                            <li><strong>Midjourney</strong>：藝術創作首選。不需複雜提示詞即可生成極具美感與藝術風格的圖像。缺點是企業 API 串接不易。</li>
+                            <li><strong>Stable Diffusion (SD)</strong>：企業定製化核心。完全開源，可部署於地端防範資料外洩。支援 <strong>ControlNet</strong>，能精準控制人物骨架與邊緣線條。</li>
+                            <li><strong>Sora / Runway / Suno</strong>：分別代表影片與音樂生成的前沿技術，將大幅降低行銷素材的製作成本。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3><i class="fa-solid fa-language text-indigo-500"></i> 4. <span class="keyword" data-term="NLP 自然語言處理技術">NLP 自然語言處理技術堆疊</span></h3>
+                <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200 my-8">
+                    <ul class="space-y-6 mb-0">
+                        <li><span class="tech-tag tag-core">STEP 1</span> <strong><span class="keyword" data-term="Tokenization">Tokenization (斷詞)</span></strong>：將句子切分為機器能理解的 Token。</li>
+                        <li><span class="tech-tag tag-core">STEP 2</span> <strong><span class="keyword" data-term="Word Embedding">Word Embedding (詞嵌入向量)</span></strong>：將離散文字轉為高維數學向量，保留語意關聯（如「國王」與「皇帝」空間距離近）。</li>
+                        <li><span class="tech-tag tag-core">STEP 3</span> <strong><span class="keyword" data-term="Attention Mechanism">Attention Mechanism (注意力機制)</span></strong>：賦予句子中關鍵字更高的運算權重。</li>
+                        <li><span class="tech-tag tag-core">STEP 4</span> <strong><span class="keyword" data-term="Transformer">Transformer</span></strong>：利用自注意力機制 $\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$ 平行運算，徹底解決 RNN 長距離遺忘問題。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ch4">
+        <div class="fade-in markdown-body max-w-5xl mx-auto py-10 flex-1">
+            <span class="text-[#4f46e5] font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Chapter 4 : Performance Tuning & Agent Strategy</span>
+            <h2>模型效能、高階調参、XAI 與 Agent 戰略</h2>
+            <div class="glass-card mt-10">
+                <h3><i class="fa-solid fa-gauge-high text-indigo-500"></i> 1. 模型訓練的底層引擎與調參技術</h3>
+                <p>要讓模型從「能動」提升到「卓越」，必須了解其在訓練過程中如何自我修正與調優：</p>
+                <ul class="space-y-6">
+                    <li><strong><span class="keyword" data-term="損失函數">損失函數 (Loss Function)</span></strong>：這就像是學生的「記分板」，用來評估「模型當前預測值 $\hat{y}$」與「真實答案 $y$」之間的誤差。
+                        <ul class="mt-2 text-[15px]">
+                            <li><strong>迴歸任務</strong>：常用 <strong>MSE (均方誤差)</strong> $MSE = \frac{1}{n}\sum(y_i - \hat{y}_i)^2$。</li>
+                            <li><strong>分類任務</strong>：常用 <strong>交叉熵 (Cross-Entropy)</strong>。訓練演算法的核心目標，就是找到能讓損失函數降到最低的權重組合。</li>
+                        </ul>
+                    </li>
+                    <li><strong>參數與超參數的區別</strong>：
+                        <ul class="mt-2 text-[15px]">
+                            <li><strong>參數 (Parameters)</strong>：模型在訓練中「自己學出來」的數值（如 Weight 權重 $W$ 與 Bias 偏差 $b$）。</li>
+                            <li><strong>超參數 (Hyperparameters)</strong>：由人類工程師在訓練前「手動設定」的控制旋鈕（如學習率 $\eta$、K-Fold 的 $K$ 值）。</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 my-8 shadow-sm">
+                    <p class="font-black text-indigo-900 text-xl mb-4">💡 高階超參數調優 (Hyperparameter Tuning)</p>
+                    <ul class="space-y-4 mb-0">
+                        <li><strong><span class="keyword" data-term="網格搜索">網格搜索 (Grid Search)</span></strong>：暴力窮舉給定範圍內的所有參數組合。優點是保證找到局部最佳解，缺點是極度耗費運算算力。</li>
+                        <li><strong><span class="keyword" data-term="隨機搜索">隨機搜索 (Random Search)</span></strong>：在參數空間內隨機抽樣。通常能以較低的運算成本，找到與網格搜索相近的優良解。</li>
+                        <li><strong><span class="keyword" data-term="貝葉斯優化">貝葉斯優化 (Bayesian Optimization)</span></strong>：<span class="bg-yellow-200 text-yellow-900 font-bold px-2 rounded ml-1">高階考點</span> 拋棄盲目猜測！它會利用機率建立一個「代理模型 (Surrogate Model)」，聰明地預測並導向「下一個最有可能提升效能」的參數組合。在維度極高時，能巨幅節省算力。</li>
+                        <li><strong><span class="keyword" data-term="AutoML">AutoML (自動化機器學習)</span></strong>：企業落地的終極武器。它能將特徵工程、模型選擇、超參數調優等繁瑣流程「一鍵自動化」。</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-eye text-red-500"></i> 2. 黑箱破解：<span class="keyword" data-term="XAI 可解釋性AI">可解釋性 AI (XAI)</span></h3>
+                <p>當我們使用極度複雜的模型時，它們往往表現得像一個「黑箱 (Black-box)」。在金融與醫療等高監管行業，法規嚴格要求「告知義務」與「公平性」。因此，強制導入 <strong>XAI (Explainable AI)</strong> 滿足可解釋性要求：</p>
+                
+                <div class="bg-slate-50 p-10 rounded-[2rem] border border-slate-200 my-8 shadow-inner">
+                    <ul class="space-y-8 mb-0">
+                        <li>
+                            <strong class="text-2xl text-slate-900 bg-transparent p-0 flex items-center gap-2"><i class="fa-solid fa-microscope text-indigo-500"></i> <span class="keyword" data-term="LIME">LIME (局部可解釋性)</span></strong>
+                            <p class="mt-2 text-[15px] font-bold text-slate-500">Local Interpretable Model-agnostic Explanations</p>
+                            <p class="mt-2 text-[16px] leading-relaxed"><strong>核心機制</strong>：專門用於 <strong>「局部 Debug」</strong>。它會在「特定一筆資料」的周圍產生微小的擾動干擾，觀察黑箱模型預測結果的變化，從而在該局部範圍內擬合出一個簡單、可解釋的線性模型。<br>
+                            <strong>商業場景</strong>：它能回答：「針對『王先生』這筆貸款申請，模型具體是因為他『近期有遲繳卡費』這個特徵，而做出了拒絕判斷。」</p>
+                        </li>
+                        <li>
+                            <strong class="text-2xl text-slate-900 bg-transparent p-0 flex items-center gap-2"><i class="fa-solid fa-globe text-indigo-500"></i> <span class="keyword" data-term="SHAP">SHAP (全局與局部稽核)</span></strong>
+                            <p class="mt-2 text-[15px] font-bold text-slate-500">SHapley Additive exPlanations</p>
+                            <p class="mt-2 text-[16px] leading-relaxed"><strong>核心機制</strong>：基於賽局理論中的 Shapley Value $\phi_i = \sum \frac{|S|!(n-|S|-1)!}{n!} [v(S \cup \{i\}) - v(S)]$。它能完美、公平地分配每個特徵對預測結果的「邊際貢獻度」。它不僅能解釋單一資料，更能提供 <strong>「全局 Audit (全面稽核)」</strong>。<br>
+                            <strong>商業場景</strong>：它能回答宏觀問題：「在銀行整年度所有的核貸案件中，『年收入』特徵佔了多大的總體影響力？『性別』特徵是否產生了不公平的權重偏見？」</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-robot text-red-500"></i> 3. 企業數位轉型終極進化：<span class="keyword" data-term="Agent 工作流">Agent 工作流與 No-code</span></h3>
+                <p>AI 不再只是被動回答問題的聊天機器人，而是能自主規劃並執行任務的 <strong>Agent (代理人)</strong>。結合 No-code 平台，能達成開發民主化與極速 POC 驗證：</p>
+                <div class="bg-indigo-50 p-10 rounded-[2rem] border border-indigo-100 my-8 shadow-sm">
+                    <ul class="space-y-6 mb-0">
+                        <li><strong>系統提示詞 (System Prompt)</strong>：定義 Agent 的人格、任務邊界與輸出格式（如強制輸出 JSON）。</li>
+                        <li><strong>規劃與推理 (Planning)</strong>：利用思維鏈 (CoT) 將大型複雜任務拆解為循序漸進的小步驟。</li>
+                        <li><strong><span class="keyword" data-term="Skills">Skills / Function Calling (工具調用)</span></strong>：賦予 AI 改變真實世界的手腳。讓 LLM 能判斷何時該主動呼叫外部 API（如查詢即時天氣或操作資料庫）。</li>
+                        <li><strong><span class="keyword" data-term="MCP">MCP 協議 (Model Context Protocol)</span></strong>：最新開源的標準介面協定。它提供了一種安全、標準化的方式，讓大型語言模型能夠直接連接企業內部的私有資料庫與開發工具，徹底打破資訊孤島。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ch5">
+        <div class="fade-in markdown-body max-w-5xl mx-auto py-10 flex-1">
+            <span class="text-[#4f46e5] font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Chapter 5 : Implementation, Risk & Governance</span>
+            <h2>AI 導入流程、風險管理與 AI 治理</h2>
+            <div class="glass-card mt-10">
+
+                <h3><i class="fa-solid fa-rocket text-indigo-500"></i> 1. <span class="keyword" data-term="AI 導入標準流程">企業 AI 導入的標準流程與評估</span></h3>
+                <p>將 AI 導入企業並非一蹴可幾，規劃師必須掌握以下標準的落地步驟與評估指標：</p>
+                <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200 my-8 shadow-sm">
+                    <ul class="space-y-6 mb-0">
+                        <li><strong>階段一：定義商業問題與 <span class="keyword" data-term="投資報酬率評估">投資評估 (ROI & TCO)</span></strong>
+                            <p class="mt-2 text-[15px] text-slate-600">不為了 AI 而 AI。首先評估痛點是否值得用 AI 解決。必須精算 <strong>TCO (Total Cost of Ownership，總擁有成本)</strong>，包含硬體算力、API 訂閱、模型訓練、資料清洗人力與後續維護成本；並對比預期的 <strong>ROI (投資報酬率)</strong>。</p>
+                        </li>
+                        <li><strong>階段二：<span class="keyword" data-term="POC 概念驗證">POC (概念驗證) 與 POV (價值驗證)</span></strong>
+                            <p class="mt-2 text-[15px] text-slate-600">在全面開發前，先打造最小可行性產品 (MVP)。<strong>POC (Proof of Concept)</strong> 驗證「技術上做不做得到」；<strong>POV (Proof of Value)</strong> 則驗證「做出來後是否真能帶來商業價值」。此階段強烈建議運用 Low-code 平台快速搭建。</p>
+                        </li>
+                        <li><strong>階段三：數據盤點與特徵工程</strong>
+                            <p class="mt-2 text-[15px] text-slate-600">進行資料處理生命週期，包含數據清洗與特徵工程。遵循法規進行假名化與去識別化處理。</p>
+                        </li>
+                        <li><strong>階段四：系統整合與部署 (MLOps)</strong>
+                            <p class="mt-2 text-[15px] text-slate-600">將模型部署至生產環境。考量端點邊緣計算 (Edge Computing) 或雲端 API 串接。建立 API 熔斷與降級機制。</p>
+                        </li>
+                        <li><strong>階段五：監控與再訓練 (Model Drift)</strong>
+                            <p class="mt-2 text-[15px] text-slate-600">AI 上線後會因為現實世界數據的改變而產生 <strong>模型漂移 (Model Drift)</strong>。必須持續監控效能指標（如 F1-Score 的衰退），並設定閾值自動觸發再訓練流程。</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-triangle-exclamation text-red-500"></i> 2. 💡 深度擴充：<span class="keyword" data-term="生成式 AI 風險管理">生成式 AI 的四大風險管理</span></h3>
+                <p>企業導入生成式 AI 猶如駕馭核能，必須具備完善的風險防範意識：</p>
+                <div class="bg-red-50 p-8 rounded-[2rem] border border-red-100 my-8 shadow-sm hover:shadow-md transition-shadow">
+                    <ul class="space-y-6 mb-0 text-red-900">
+                        <li><strong>1. 幻覺 (Hallucinations)</strong>：模型「一本正經地胡說八道」。防範機制：必須導入 <strong>RAG (檢索增強生成)</strong> 技術，強制模型基於企業內部真實文件進行推論 (Grounding)。</li>
+                        <li><strong>2. 機密資料外洩 (Data Privacy & Leakage)</strong>：員工將機密原始碼或財務數據餵給公開版 ChatGPT。防範機制：建置企業專屬的 Private Endpoint，並簽署微軟或 Google 的「不使用客戶數據訓練模型」的企業合約。</li>
+                        <li><strong>3. 智財權與版權爭議 (Copyright / IP)</strong>：生成的圖像或程式碼可能侵犯第三方版權。防範機制：優先選用承諾提供版權法律保護傘的商用 AI 模型 (如 Adobe Firefly, Microsoft Copilot)。</li>
+                        <li><strong>4. 演算法偏見與深偽 (Bias & Deepfake)</strong>：模型訓練數據不平衡導致的歧視輸出，以及防範深偽技術帶來的身分欺詐。</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fa-solid fa-scale-balanced text-indigo-500"></i> 3. 💡 深度擴充：<span class="keyword" data-term="AI 治理框架">全球 AI 治理框架與公部門指引</span></h3>
+                <p>為了管控上述風險，全球與台灣正積極建立 AI 治理框架 (AI Governance)：</p>
+                <ul class="space-y-6">
+                    <li><strong><span class="keyword" data-term="NIST AI RMF">美國 NIST AI RMF (AI 風險管理框架)</span></strong>：全球最具權威的標準。包含四大核心功能：<strong>治理 (Govern)</strong>、<strong>映射 (Map)</strong>、<strong>測量 (Measure)</strong>、<strong>管理 (Manage)</strong>。企業應依此建立內部 AI 審查委員會。</li>
+                    <li><strong><span class="keyword" data-term="EU AI Act">歐盟 EU AI Act</span></strong>：全球首部全面性的 AI 監管法案。採用「**基於風險的分級監管 (Risk-based Approach)**」，將 AI 分為不可接受風險 (禁止)、高風險 (需嚴格合規)、有限風險與極小風險。</li>
+                    <li><strong>台灣公部門人工智慧應用參考手冊</strong>：核心價值建立於：<strong>透明、公平、隱私保護與資安</strong>。絕對禁止將公部門的機密或敏感民眾個資，直接輸入至外部公開的生成式 AI 模型中進行訓練或推理。</li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-future">
+        <div class="fade-in markdown-body max-w-4xl mx-auto py-10 flex-1">
+            <span class="text-yellow-600 font-black text-[14px] tracking-[0.3em] uppercase mb-4 block">Predictive Trends 2026</span>
+            <h2>115 年前沿命題趨勢推演</h2>
+            <div class="glass-card mt-10 border-t-[8px] border-yellow-400 shadow-yellow-100">
+                <p class="text-slate-800 text-xl font-bold mb-10 leading-relaxed">TONY 老師根據當前技術浪潮與 114 年考題軌跡，為您推演 115 年考試將高度聚焦於「AI 落地治理與多模態技術層次」：</p>
+                <ul class="space-y-10">
+                    <li>
+                        <h4 class="m-0 text-2xl mb-2 text-indigo-900">1. AI 治理與 NIST 框架的實作題</h4> 
+                        <p class="mt-2 text-[16px] font-medium text-slate-600">考題將不再只問名詞解釋，而是會設計企業情境，要求規劃師利用 <strong>NIST AI RMF</strong> (Govern, Map, Measure, Manage) 框架，針對「生成式 AI 幻覺」與「偏見」提出具體的合規審查流程。</p>
+                    </li>
+                    <li>
+                        <h4 class="m-0 text-2xl mb-2 text-indigo-900">2. 企業 AI 導入與 ROI 實戰題</h4> 
+                        <p class="mt-2 text-[16px] font-medium text-slate-600">要求規劃師在 <strong>POC 階段</strong> 判斷應使用哪種生成式 AI 工具（如：需要精確控制產出架構時選用 Stable Diffusion 而非 Midjourney），並評估 <strong>TCO (總體擁有成本)</strong>。</p>
+                    </li>
+                    <li>
+                        <h4 class="m-0 text-2xl mb-2 text-indigo-900">3. Agent 行動力與 MCP 權限協議</h4> 
+                        <p class="mt-2 text-[16px] font-medium text-slate-600">隨著 Agent 具備「工具調用」能力，考點將從單純的 Prompt Engineering 轉向 <strong>MCP 協議</strong> 的落地。企業該如何設計安全防護欄 (Guardrails)，對 Agent 的外部 API 存取設定硬性權限邊界。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-rag-training">
+        <div class="fade-in max-w-6xl mx-auto h-full flex flex-col pb-10 pt-6 relative flex-1">
+            
+            <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-8 px-6 gap-6">
+                <div>
+                    <h1 class="text-4xl font-black text-slate-900 tracking-tighter mb-4">AI 預測性實務案例庫</h1>
+                    <p class="text-slate-500 text-xl font-medium">結合機器學習指標、模型流派與 AI 治理，一鍵產出旗艦級落地報告。</p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="window.openCaseHistory()" class="bg-white border-[3px] border-indigo-100 text-indigo-700 px-6 py-4 rounded-2xl font-black hover:bg-indigo-50 transition-all flex items-center gap-3 shadow-md active:scale-95">
+                        <i class="fa-solid fa-clock-rotate-left text-xl"></i> <span class="text-lg">歷史紀錄</span>
+                    </button>
+                    <!-- 🌟 將生成按鈕移至表單操作區 -->
+                </div>
+            </div>
+            
+            <!-- 🌟 產業選擇器與生成表單 -->
+            <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm mb-6 flex flex-col md:flex-row items-start md:items-center gap-4 relative z-10 mx-6">
+                <label class="font-black text-slate-700 whitespace-nowrap flex items-center gap-2 text-lg"><i class="fa-solid fa-building text-[#4f46e5]"></i> 目標產業：</label>
+                <div class="flex flex-col sm:flex-row w-full gap-4 flex-1">
+                    <select id="industrySelect" onchange="window.toggleCustomIndustry()" class="bg-slate-50 border border-slate-300 text-slate-700 rounded-xl px-4 py-3.5 font-bold focus:border-[#4f46e5] focus:ring-2 focus:ring-indigo-200 outline-none transition-all w-full sm:w-auto shadow-inner">
+                        <option value="零售與電商">零售與電商</option>
+                        <option value="餐飲服務業">餐飲服務業</option>
+                        <option value="生活管理與個人服務">生活管理與個人服務</option>
+                        <option value="物流與供應鏈">物流與供應鏈</option>
+                        <option value="製造業與工廠">製造業與工廠</option>
+                        <option value="金融與保險業">金融與保險業</option>
+                        <option value="醫療與大健康">醫療與大健康</option>
+                        <option value="other">💡 其他 (自訂產業)</option>
+                    </select>
+                    <input type="text" id="customIndustryInput" class="hidden bg-white border-2 border-indigo-300 text-slate-800 rounded-xl px-4 py-3.5 font-black focus:border-[#4f46e5] focus:ring-4 focus:ring-indigo-100 outline-none transition-all w-full sm:flex-1 shadow-inner placeholder-slate-400" placeholder="請輸入您想推演的特定產業名稱...">
+                </div>
+                <button onclick="window.generateCaseStudy()" class="bg-black text-white px-8 py-3.5 rounded-xl font-black hover:bg-[#4f46e5] transition-all flex items-center justify-center gap-3 shadow-2xl active:scale-95 group w-full md:w-auto shrink-0 mt-2 md:mt-0">
+                    <i class="fa-solid fa-bolt text-yellow-400 group-hover:animate-pulse text-xl"></i> <span class="text-base whitespace-nowrap">生成旗艦級案例</span>
+                </button>
+            </div>
+            
+            <!-- Case Box Wrapper -->
+            <div class="bg-white rounded-[3rem] shadow-2xl border border-slate-200 overflow-hidden flex flex-col flex-1 mx-6 mb-6">
+                <!-- Toolbar: Hidden initially -->
+                <div id="caseActionToolbar" class="hidden bg-slate-50 border-b border-slate-200 px-8 py-5 flex flex-wrap justify-between items-center gap-4">
+                    <span class="text-sm font-black text-slate-500 uppercase tracking-[0.2em] flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice text-indigo-500"></i> AI 推演報告
+                    </span>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="window.copyCaseContent()" class="px-5 py-2.5 bg-white border-2 border-slate-200 hover:bg-slate-100 text-slate-700 rounded-xl text-sm font-black transition shadow-sm active:scale-95 flex items-center gap-2"><i class="fa-regular fa-copy"></i> 複製內容</button>
+                        <button onclick="window.exportToWord()" class="px-5 py-2.5 bg-blue-50 border-2 border-blue-200 text-blue-700 hover:bg-blue-100 rounded-xl text-sm font-black transition shadow-sm active:scale-95 flex items-center gap-2"><i class="fa-solid fa-file-word"></i> 匯出 Word</button>
+                        <button onclick="window.saveCaseLocal()" class="px-5 py-2.5 bg-emerald-50 border-2 border-emerald-200 text-emerald-700 hover:bg-emerald-100 rounded-xl text-sm font-black transition shadow-sm active:scale-95 flex items-center gap-2"><i class="fa-solid fa-bookmark"></i> 儲存本機</button>
+                    </div>
+                </div>
+                
+                <div id="aiCaseBox" class="p-10 md:p-14 flex-1 overflow-y-auto custom-scrollbar markdown-body">
+                    <div class="flex flex-col items-center justify-center h-full text-slate-300 opacity-60 min-h-[40vh]">
+                        <i class="fa-solid fa-file-invoice text-[8rem] mb-8"></i>
+                        <p class="text-2xl font-bold tracking-widest uppercase text-center">請在上方選擇產業並點擊生成按鈕</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 🔥 FIREBASE & JS 核心邏輯 -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, collection, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD9KNFCSRwRZarUyLzftlB0uAiR9_4rFeU",
+            authDomain: "e47-ipas-ai-flagship-guide.firebaseapp.com",
+            projectId: "e47-ipas-ai-flagship-guide",
+            storageBucket: "e47-ipas-ai-flagship-guide.firebasestorage.app",
+            messagingSenderId: "397408220518",
+            appId: "1:397408220518:web:ace8e1d8775088b74684a7",
+            measurementId: "G-BFVH5RTR8N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let isLoginMode = true;
+
+        window.toggleAuthMode = () => {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authSubmitBtn').innerText = isLoginMode ? '登入系統' : '註冊帳號';
+            document.getElementById('authModeToggleBtn').innerText = isLoginMode ? '還沒有帳號？點此註冊' : '已有帳號？點此登入';
+            document.getElementById('identityGroup').classList.toggle('hidden', isLoginMode);
+            document.getElementById('authMessage').classList.add('hidden');
+            
+            const spamWarning = document.getElementById('spamWarning');
+            const spamWarningText = document.getElementById('spamWarningText');
+            if (!isLoginMode) {
+                spamWarning.classList.remove('hidden');
+                spamWarningText.innerHTML = '溫馨提醒：註冊確認信有時會跑到<span class="text-white font-black">「垃圾郵件匣」</span>，請記得前往確認唷！';
+            } else {
+                spamWarning.classList.add('hidden');
+            }
+        };
+
+        window.togglePasswordVisibility = () => {
+            const pwdInput = document.getElementById('authPassword');
+            const icon = document.getElementById('eyeIcon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                pwdInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        };
+
+        window.handleAuthSubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const btn = document.getElementById('authSubmitBtn');
+            const originalText = btn.innerText;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 處理中...`;
+            btn.disabled = true;
+
+            try {
+                if (isLoginMode) {
+                    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                    if (!userCredential.user.emailVerified) {
+                        await signOut(auth);
+                        window.showMessage("登入失敗", "請先至信箱點擊驗證信連結，完成驗證後再登入。", "error");
+                    }
+                } else {
+                    const identity = document.getElementById('userIdentity').value;
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    
+                    let role = 'user';
+                    if (email.toLowerCase() === 'mindnodeai@gmail.com') { role = 'admin'; }
+
+                    // 🌟 防護：包覆 Firestore 寫入，避免權限設定不完整時報錯卡死
+                    try {
+                        await setDoc(doc(db, "ipas_users", userCredential.user.uid), {
+                            email: email, role: role, identity: identity,
+                            createdAt: new Date().toISOString(), loginCount: 0, lastLogin: null
+                        });
+                    } catch (fsError) { console.warn("Firebase 儲存被限制:", fsError); }
+
+                    await sendEmailVerification(userCredential.user);
+                    await signOut(auth);
+                    window.showMessage("註冊成功", "請至信箱點擊驗證連結後再進行登入。\n\n⚠️ 溫馨提醒：註冊確認信有時會跑到「垃圾郵件匣」，請記得前往確認唷！");
+                    setTimeout(() => window.toggleAuthMode(), 2000);
+                }
+            } catch (error) {
+                if (error.code !== 'auth/invalid-credential' && error.code !== 'auth/email-already-in-use') {
+                    console.error("Auth System Alert:", error);
+                }
+                let msg = "驗證失敗，請檢查信箱或密碼。";
+                if(error.code === 'auth/email-already-in-use') msg = "該信箱已註冊，請點擊下方切換至「登入模式」。";
+                else if(error.code === 'auth/weak-password') msg = "密碼太弱，至少需要 6 個字元。";
+                else if(error.code === 'auth/invalid-credential') msg = "帳號不存在或密碼錯誤。如果您尚未註冊，請點擊下方「還沒有帳號？點此註冊」。";
+                else if(error.code === 'auth/too-many-requests') msg = "登入失敗次數過多，帳號暫時鎖定。請稍後再試或使用忘記密碼。";
+                else msg = `系統驗證異常，請稍後再試。(${error.message})`;
+                window.showMessage("驗證失敗", msg, "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        };
+
+        window.handleResetPassword = async () => {
+            const email = document.getElementById('authEmail').value;
+            if (!email) { window.showMessage("提示", "請先在上方輸入您的電子信箱。", "error"); return; }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                window.showMessage("發送成功", "密碼重置信已發送，請檢查您的信箱。\n\n⚠️ 溫馨提醒：密碼重置信有時會跑到「垃圾郵件匣」，請記得前往確認唷！");
+                
+                const spamWarning = document.getElementById('spamWarning');
+                const spamWarningText = document.getElementById('spamWarningText');
+                spamWarning.classList.remove('hidden');
+                spamWarningText.innerHTML = '溫馨提醒：密碼重置信有時會跑到<span class="text-white font-black">「垃圾郵件匣」</span>，請記得前往確認唷！';
+            } catch (error) {
+                window.showMessage("發送失敗", "請確認信箱是否正確。", "error");
+            }
+        };
+
+        window.handleLogout = async () => {
+            await signOut(auth);
+            document.getElementById('appView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('authView').classList.remove('hidden');
+            document.getElementById('authPassword').value = '';
+        };
+
+        // ==========================================
+        // 🛡️ AUTH STATE OBSERVER & RBAC (附帶防彈錯誤處理)
+        // ==========================================
+        onAuthStateChanged(auth, async (user) => {
+            const globalLoader = document.getElementById('globalLoader');
+            if (globalLoader) {
+                globalLoader.style.opacity = '0';
+                setTimeout(() => globalLoader.classList.add('hidden'), 300);
+            }
+
+            if (user) {
+                if (!user.emailVerified) { return; } 
+
+                document.getElementById('authView').classList.add('hidden');
+                document.getElementById('appView').classList.remove('hidden', 'flex');
+                document.getElementById('appView').classList.add('flex');
+                document.getElementById('currentUserEmail').innerText = user.email;
+
+                let isAdmin = false;
+                
+                // 🌟 核心防護網：攔截 Firestore 可能因權限不足導致的報錯，確保畫面必定成功載入
+                try {
+                    const userRef = doc(db, "ipas_users", user.uid);
+                    const docSnap = await getDoc(userRef);
+                    
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        isAdmin = data.role === 'admin';
+                        if(data.role !== 'deleted') {
+                            await updateDoc(userRef, {
+                                loginCount: (data.loginCount || 0) + 1,
+                                lastLogin: new Date().toISOString()
+                            });
+                        } else {
+                            await signOut(auth);
+                            window.showMessage("帳號異常", "您的帳號已被停權。", "error");
+                            return;
+                        }
+                    } else {
+                        const role = (user.email === 'mindnodeai@gmail.com') ? 'admin' : 'user';
+                        isAdmin = role === 'admin';
+                        await setDoc(userRef, {
+                            email: user.email, role: role, identity: '一般訪客',
+                            createdAt: new Date().toISOString(), loginCount: 1, lastLogin: new Date().toISOString()
+                        });
+                    }
+                } catch (fsError) {
+                    console.warn("Firebase Database 連線或權限受到限制，已啟動保護機制直接進入系統。", fsError);
+                }
+
+                if (isAdmin) { 
+                    document.getElementById('adminBtn').classList.remove('hidden'); 
+                    document.getElementById('adminBtn').classList.add('flex'); 
+                } else { 
+                    document.getElementById('adminBtn').classList.add('hidden'); 
+                }
+
+                // 🌟 無論資料庫是否成功，都確保畫面載入首頁
+                window.navTo('home');
+            } else {
+                document.getElementById('appView').classList.add('hidden');
+                document.getElementById('adminView').classList.add('hidden');
+                document.getElementById('authView').classList.remove('hidden');
+            }
+        });
+
+        // ==========================================
+        // ⚙️ ADMIN DASHBOARD FUNCTIONS
+        // ==========================================
+        window.openAdminDashboard = () => {
+            document.getElementById('appView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden', 'flex');
+            document.getElementById('adminView').classList.add('flex');
+            loadAdminUsers();
+        };
+
+        window.closeAdminDashboard = () => {
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('appView').classList.remove('hidden');
+            document.getElementById('appView').classList.add('flex');
+        };
+
+        async function loadAdminUsers() {
+            const tbody = document.getElementById('adminUsersTableBody');
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8"><i class="fa-solid fa-spinner fa-spin text-indigo-500"></i> 載入中...</td></tr>`;
+            try {
+                const q = query(collection(db, "ipas_users"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                let html = "";
+                let count = 0;
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if(data.role === 'deleted') return; 
+                    count++;
+                    const uid = docSnap.id;
+                    const isCreator = data.email === 'mindnodeai@gmail.com';
+                    const roleBadge = data.role === 'admin' 
+                        ? `<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded text-xs font-black">Admin</span>` 
+                        : `<span class="bg-slate-100 text-slate-600 px-3 py-1 rounded text-xs font-bold">User</span>`;
+                    
+                    const date = new Date(data.createdAt).toLocaleDateString('zh-TW');
+
+                    let actionHtml = "";
+                    if (isCreator) {
+                        actionHtml = `<span class="text-slate-400 text-xs font-bold italic">系統創作者</span>`;
+                    } else {
+                        const toggleRoleBtn = data.role === 'admin' 
+                            ? `<button onclick="window.toggleUserRole('${uid}', 'admin', '${data.email}')" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-1.5 rounded transition font-bold shadow-sm">降級</button>`
+                            : `<button onclick="window.toggleUserRole('${uid}', 'user', '${data.email}')" class="text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3 py-1.5 rounded transition font-bold shadow-sm">升級Admin</button>`;
+                        const deleteBtn = `<button onclick="window.deleteUser('${uid}', '${data.email}')" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded transition font-bold shadow-sm ml-2"><i class="fa-solid fa-trash"></i> 刪除</button>`;
+                        actionHtml = toggleRoleBtn + deleteBtn;
+                    }
+
+                    html += `
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-6 py-4 font-bold text-slate-800">${data.email}</td>
+                            <td class="px-6 py-4 text-xs font-medium">${data.identity || '-'}</td>
+                            <td class="px-6 py-4">${roleBadge}</td>
+                            <td class="px-6 py-4 font-mono font-bold">${data.loginCount || 0}</td>
+                            <td class="px-6 py-4 text-slate-500">${date}</td>
+                            <td class="px-6 py-4 text-right">${actionHtml}</td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html || `<tr><td colspan="6" class="text-center py-8 text-slate-400">目前尚無資料</td></tr>`;
+                document.getElementById('totalUsersCount').innerText = `總數: ${count}`;
+            } catch (error) {
+                console.error(error);
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-red-500 font-bold">讀取失敗：請檢查 Firebase 安全規則</td></tr>`;
+            }
+        }
+
+        window.toggleUserRole = async (uid, currentRole, email) => {
+            if(email === 'mindnodeai@gmail.com') {
+                window.showMessage("權限提示", "系統創作者權限不可被更改。", "error");
+                return;
+            }
+            const newRole = currentRole === 'admin' ? 'user' : 'admin';
+            
+            window.showConfirm("變更權限", `確定將 ${email} 改為 ${newRole} 權限嗎？`, async () => {
+                try {
+                    await updateDoc(doc(db, "ipas_users", uid), { role: newRole });
+                    loadAdminUsers();
+                    window.showMessage("更新成功", `已將 ${email} 權限變更為 ${newRole}。`);
+                } catch (error) {
+                    console.error("Role Update Error:", error);
+                    window.showMessage("更新失敗", `無法更改權限，請確認 Firestore 安全規則是否允許寫入。(錯誤: ${error.message})`, "error");
+                }
+            });
+        };
+
+        window.deleteUser = async (uid, email) => {
+            if(email === 'mindnodeai@gmail.com') {
+                window.showMessage("權限提示", "系統創作者帳號不可被刪除。", "error");
+                return;
+            }
+            
+            window.showConfirm("🚨 危險操作", `確定要刪除會員 ${email} 嗎？此操作不可逆！`, async () => {
+                try {
+                    await updateDoc(doc(db, "ipas_users", uid), { role: 'deleted' });
+                    loadAdminUsers();
+                    window.showMessage("刪除成功", `會員 ${email} 已被停權/移除。`);
+                } catch (error) {
+                    console.error("Delete Error:", error);
+                    window.showMessage("刪除失敗", `無法刪除會員，請確認 Firestore 安全規則是否允許寫入。(錯誤: ${error.message})`, "error");
+                }
+            });
+        };
+
+        window.exportUsersCSV = async () => {
+            try {
+                const q = query(collection(db, "ipas_users"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                let csvContent = "信箱,身分,權限,登入次數,註冊時間\n";
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if(data.role === 'deleted') return;
+                    const date = new Date(data.createdAt).toLocaleString('zh-TW');
+                    csvContent += `${data.email},${data.identity || '-'},${data.role},${data.loginCount || 0},${date}\n`;
+                });
+
+                const bom = '\uFEFF';
+                const blob = new Blob([bom + csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = `iPAS_Users_${new Date().toISOString().split('T')[0]}.csv`;
+                link.style.display = "none";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch(e) {
+                window.showMessage("匯出失敗", `產生 CSV 檔案時發生錯誤：${e.message}`, "error");
+            }
+        };
+    </script>
+
+    <!-- ========================================== -->
+    <!-- 🔥 原始 UI 邏輯與 RAG、LOCAL 儲存系統 -->
+    <!-- ========================================== -->
+    <script>
+        let currentSection = 'home';
+        let apiKey = localStorage.getItem('gemini_api_key') || '';
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if(sidebar) sidebar.classList.toggle('-translate-x-full');
+            if(overlay) overlay.classList.toggle('hidden');
+        }
+
+        // 🌟 知識庫擴編：加入了機器學習核心演算法與評估指標
+        const iPAS_KnowledgeBase = {
+            "P1_Data": "DIKW模型(數據Data-資訊Information-知識Knowledge-智慧Wisdom的價值演進), 資料處理與分析 Data Pipeline (數據採集->清洗->EDA->特徵工程), 數據清洗 Data Cleaning (遺失值處理插補法 $\\bar{X}_j = \\frac{1}{N_j} \\sum_{k=1}^{N_j} X_{kj}$, 異常值檢測使用箱形圖或Z-Score $|Z| > 3$), 描述性統計(衡量集中趨勢與標準差 $\\sigma$ 離散程度), 推論性統計(p-value<0.05代表具備統計顯著性，可拒絕虛無假設), 特徵工程 Feature Engineering (Z-Score標準化公式 $Z=(X-\\mu)/\\sigma$ 消除單位尺度差異, Min-Max正規化, One-hot獨熱編碼防範順序誤判), 數據去識別化與隱私保護。",
+            "P2_Machine_Learning": "機器學習三大基石: 監督式(具標籤，學習 $P(Y|X)$，分類/迴歸)、非監督式(無標籤，分群/降維)、強化學習(基於環境獎勵，Q-learning公式)。經典演算法: 邏輯迴歸(Sigmoid機率分類), 決策樹(資訊增益分裂), 隨機森林(多數決防過擬合), SVM支援向量機(最大化邊界Margin), K-Means(群心迭代收斂)。模型評估指標: 混淆矩陣(Confusion Matrix), 精確率 Precision = $TP / (TP + FP)$(誤報代價高時重要), 召回率 Recall = $TP / (TP + FN)$(漏報代價高時重要，如醫療診斷), F1-Score(兩者調和平均數), AUC-ROC。",
+            "P3_DeepLearning_GenAI": "生成式AI模型比較: VAE(多樣性高但模糊), GAN(生成逼真但易模式崩潰), Diffusion(擴散去噪，品質極佳但耗算力), Transformer(自注意力，NLP霸主)。主流AI工具比較: 文本(ChatGPT全能推理, Claude長文本與防幻覺強, Gemini原生多模態), 圖像(Midjourney藝術風格強, Stable Diffusion開源且支援ControlNet精準控制)。神經網路三大家族: ANN(表格數據), CNN(卷積層/電腦視覺), RNN(序列數據)。NLP技術: Tokenization, Word Embedding, Attention Mechanism, Transformer 平行運算。",
+            "P4_Strategy": "損失函數 Loss Function (評估誤差，迴歸MSE，分類交叉熵)。超參數調優: 網格搜索(暴力窮舉)、隨機搜索、貝葉斯優化 Bayesian Optimization (利用先驗經驗建立機率代理模型預測最佳參數，極省算力)。AutoML自動化機器學習。可解釋性 AI (XAI): 法規強制要求破解黑箱，LIME 用於局部微小擾動解釋單一案例原因，SHAP 基於賽局理論 Shapley Value $\\phi_i$ 進行全局稽核與特徵邊際貢獻度計算。企業數位轉型: No-code / Low-code 與生成式AI融合應用。Agentic Workflow (代理工作流): 具備自主規劃行動力，包含 System Prompt 人設邊界, Skills / Function Calling 工具調用, MCP 協議 (Model Context Protocol) 突破軟體數據孤島，安全直連內部資料庫。",
+            "P5_Governance": "企業AI導入流程: 1.定義問題與評估(TCO總擁有成本/ROI投資報酬率), 2.POC概念驗證與POV價值驗證, 3.數據盤點與治理, 4.系統部署MLOps, 5.監控再訓練(防範Model Drift模型漂移)。生成式AI四大風險: 幻覺(需RAG防範)、機密資料外洩(需私有部署)、智財權爭議、偏見與深偽。AI 治理框架 (AI Governance): NIST AI RMF (美國國家標準風險管理框架: Govern, Map, Measure, Manage), EU AI Act (歐盟基於風險的分級監管)。合規與治理: 遵守公部門人工智慧應用參考手冊(透明公平隱私資安)，嚴禁敏感資料餵入公開模型。AI 評測體系: 魯棒性 Robustness (抗雜訊攻擊), 對齊 Alignment (符合人類道德), MMLU (大規模基準測試)。"
+        };
+
+        // 綁定到 window 使其可以跨模組存取
+        window.showMessage = function(title, text, type = 'info') {
+            const modal = document.getElementById('messageModal');
+            const inner = document.getElementById('msgModalInner');
+            const iconContainer = document.getElementById('msgIconContainer');
+            const icon = document.getElementById('msgIcon');
+            const btn = document.getElementById('msgBtn');
+
+            document.getElementById('msgModalTitle').innerText = title;
+            document.getElementById('msgModalText').innerText = text;
+            
+            if(type === 'error') {
+                iconContainer.className = "w-20 h-20 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner";
+                icon.className = "fa-solid fa-triangle-exclamation";
+                btn.className = "w-full bg-red-600 text-white py-5 rounded-2xl font-black hover:bg-red-500 transition-all shadow-xl active:scale-95";
+            } else {
+                iconContainer.className = "w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner";
+                icon.className = "fa-solid fa-bell";
+                btn.className = "w-full bg-black text-white py-5 rounded-2xl font-black hover:bg-[#4f46e5] transition-all shadow-xl active:scale-95";
+            }
+
+            if(modal) { modal.classList.remove('hidden'); void modal.offsetWidth; modal.classList.add('opacity-100'); inner.classList.remove('scale-95'); inner.classList.add('scale-100'); }
+        };
+
+        window.closeMessage = function() {
+            const modal = document.getElementById('messageModal');
+            const inner = document.getElementById('msgModalInner');
+            inner.classList.remove('scale-100'); inner.classList.add('scale-95');
+            if(modal) { modal.classList.remove('opacity-100'); setTimeout(() => modal.classList.add('hidden'), 300); }
+        };
+
+        window.showConfirm = function(title, text, onConfirmCallback) {
+            const modal = document.getElementById('confirmModal');
+            const inner = document.getElementById('confirmModalInner');
+            document.getElementById('confirmModalTitle').innerText = title;
+            document.getElementById('confirmModalText').innerText = text;
+            
+            const confirmBtn = document.getElementById('confirmBtn');
+            const newConfirmBtn = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+            
+            newConfirmBtn.addEventListener('click', () => {
+                window.closeConfirm();
+                if(onConfirmCallback) onConfirmCallback();
+            });
+
+            if(modal) { 
+                modal.classList.remove('hidden'); 
+                void modal.offsetWidth; 
+                modal.classList.add('opacity-100'); 
+                inner.classList.remove('scale-95'); 
+                inner.classList.add('scale-100'); 
+            }
+        };
+
+        window.closeConfirm = function() {
+            const modal = document.getElementById('confirmModal');
+            const inner = document.getElementById('confirmModalInner');
+            inner.classList.remove('scale-100'); inner.classList.add('scale-95');
+            if(modal) { modal.classList.remove('opacity-100'); setTimeout(() => modal.classList.add('hidden'), 300); }
+        };
+
+        // 🌟 史詩級強化版 Markdown & LaTeX 保護機制
+        function parseMarkdownWithMath(text) {
+            if (!text) return "";
+            const mathBlocks = [];
+            const mathRegex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$]*?\$|\\begin\{[\s\S]*?\\end\{.*?\})/g;
+            
+            let textWithPlaceholders = text.replace(mathRegex, (match) => {
+                mathBlocks.push(match);
+                return `@@MATH_BLOCK_${mathBlocks.length - 1}@@`;
+            });
+            
+            let html = marked.parse(textWithPlaceholders);
+            
+            mathBlocks.forEach((block, index) => {
+                html = html.replace(`@@MATH_BLOCK_${index}@@`, block);
+            });
+            
+            return html;
+        }
+
+        function renderMath(elementId = null) {
+            if (window.mathJaxIsReady && typeof window.MathJax.typesetPromise === 'function') {
+                setTimeout(() => {
+                    if(window.MathJax.typesetClear) { window.MathJax.typesetClear(); }
+                    const target = elementId ? [document.getElementById(elementId)] : null;
+                    window.MathJax.typesetPromise(target).catch((err) => console.log('MathJax error: ', err));
+                }, 50);
+            } else {
+                setTimeout(() => renderMath(elementId), 200);
+            }
+        }
+
+        window.navTo = function(section) {
+            currentSection = section;
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('nav-active', 'nav-future-active', 'nav-rag-active', 'font-black');
+                if (btn.id === 'nav-future') { btn.classList.remove('text-slate-800'); btn.classList.add('text-white'); }
+                else if (btn.id === 'nav-rag-training') { /* Do nothing */ }
+                else { btn.classList.add('text-slate-800', 'font-bold'); }
+            });
+            const activeBtn = document.getElementById(`nav-${section}`);
+            if (activeBtn) {
+                if (section === 'future') { activeBtn.classList.remove('text-white'); activeBtn.classList.add('nav-future-active'); }
+                else if (section === 'rag-training') { activeBtn.classList.add('nav-rag-active'); }
+                else { activeBtn.classList.add('nav-active', 'font-black'); }
+            }
+            const mainContent = document.getElementById('mainContent');
+            const template = document.getElementById(`tpl-${section}`);
+            if (template && mainContent) {
+                const footerHtml = `
+                    <footer class="w-full mt-16 mb-4 border-t border-slate-200/60 pt-8 text-center fade-in shrink-0">
+                        <p class="text-[11px] md:text-xs text-slate-400 font-bold tracking-widest leading-relaxed">
+                            © 2026 TONY STUDIO. 本教材由 TONY STUDIO 楊文澤顧問設計規劃.<br class="block md:hidden">非經TONY楊顧問書面同意，禁止轉載、複製並作為其他商業用途， All Rights Reserved.
+                        </p>
+                    </footer>
+                `;
+                mainContent.innerHTML = template.innerHTML + footerHtml;
+                renderMath(); 
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        window.openModal = function(id) { const el = document.getElementById(id); if(el) { el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('opacity-100'); } }
+        window.closeModal = function(id) { const el = document.getElementById(id); if(el) { el.classList.remove('opacity-100'); setTimeout(() => el.classList.add('hidden'), 300); } }
+
+        window.saveApiKeyFromHeader = function() {
+            const inputEl = document.getElementById('apiKeyHeaderInput');
+            apiKey = inputEl.value.trim();
+            if(apiKey) { 
+                localStorage.setItem('gemini_api_key', apiKey); 
+                updateApiKeyUI(); 
+                window.showMessage("RAG 系統連線成功", "金鑰驗證完畢！\nTONY 老師的推論引擎已解除所有長度封印，進入全功率運作模式。現在您可以點讀所有藍色專有名詞體驗顧問級解析。"); 
+            }
+            else { window.showMessage("設定提示", "請輸入有效的 API 金鑰。", "error"); }
+        }
+
+        function updateApiKeyUI() {
+            const inputEl = document.getElementById('apiKeyHeaderInput');
+            const statusDot = document.getElementById('apiStatusDot');
+            const container = document.getElementById('apiInputContainer');
+            const ping = document.getElementById('apiPingAnimation');
+            const btn = document.getElementById('verifyApiKeyBtn');
+            const keyIcon = document.getElementById('apiKeyIcon');
+
+            if (apiKey) {
+                if (inputEl) inputEl.value = apiKey;
+                if (statusDot) { statusDot.classList.remove('bg-slate-700'); statusDot.classList.add('bg-green-500', 'shadow-[0_0_12px_#22c55e]'); }
+                if (container) container.className = "flex items-center gap-2 bg-emerald-900/30 border border-emerald-500/50 p-1.5 rounded-xl shadow-[0_0_15px_rgba(16,185,129,0.3)] relative transition-all duration-500 w-[200px] md:w-[320px]";
+                if (keyIcon) keyIcon.className = "fa-solid fa-link text-emerald-400 ml-2 drop-shadow-md";
+                if (ping) ping.classList.add('hidden');
+                if (btn) {
+                    btn.className = "bg-emerald-500 text-white px-3 md:px-4 py-1.5 rounded-lg text-[10px] md:text-xs font-black shadow-md flex items-center gap-1 cursor-default transition-all";
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> 已連線';
+                    btn.onclick = function() { window.showMessage("系統提示", "API 金鑰已綁定且正在運作中。"); };
+                }
+            }
+        }
+
+        // 🌟 產業選擇器隱藏/顯示邏輯
+        window.toggleCustomIndustry = function() {
+            const select = document.getElementById('industrySelect');
+            const input = document.getElementById('customIndustryInput');
+            if(select && input) {
+                if(select.value === 'other') {
+                    input.classList.remove('hidden');
+                    input.focus();
+                } else {
+                    input.classList.add('hidden');
+                }
+            }
+        }
+
+        window.runRAGExplanation = async function(term) {
+            const kwContent = document.getElementById('kwContent');
+            const loader = document.getElementById('ragLoader');
+            const titleText = document.getElementById('kwTitleText');
+            const toolbar = document.getElementById('kwActionToolbar');
+
+            if(!kwContent || !loader || !titleText) return;
+            titleText.innerText = term;
+            kwContent.innerHTML = "";
+            loader.classList.remove('hidden');
+            if(toolbar) toolbar.classList.add('hidden');
+            window.openModal('keywordModal');
+            
+            if (!apiKey) {
+                loader.classList.add('hidden');
+                kwContent.innerHTML = `<div class='text-center py-16'><h3 class='text-3xl font-black mb-6 text-slate-800'>尚未配置 API Key</h3><p class='text-slate-500 text-lg'>請在右上角輸入 Google AI Studio 的 API 金鑰以喚醒 TONY 老師的 RAG 顧問引擎。</p></div>`;
+                return;
+            }
+            const context = Object.values(iPAS_KnowledgeBase).join("\n");
+            const prompt = `你是 iPAS AI規劃師頂級導師 TONY。針對名詞「${term}」，請根據以下旗艦教材知識庫：\n${context}\n\n請輸出以下架構，【絕對禁止精簡，務必寫出顧問級的深度與細節】：\n**🎯 專業定義**\n**💡 核心機制(必須詳細解釋邏輯，文中的所有數學變數、專有名詞與公式請【務必強制使用 LaTeX 語法】如 $X$、$P(Y|X)$ 或 $\\bar{X}_j$ 呈現，包含機器學習指標/AI治理/風險防範/生成模型比較/AI工具應用/神經網絡差異/NLP處理層次/XAI等技術細節)**\n**🚀 商業實務應用與未來落地推演**\n---\n**💯 衝刺記憶關鍵字**\n\n語氣：資深顧問。格式：Markdown。篇幅：不限字數，越詳盡越好。`;
+            try {
+                const response = await callGemini(prompt, 0.2); 
+                loader.classList.add('hidden');
+                kwContent.innerHTML = parseMarkdownWithMath(response); 
+                if(toolbar) toolbar.classList.remove('hidden');
+                renderMath('kwContent'); 
+            } catch (e) { 
+                loader.classList.add('hidden'); 
+                kwContent.innerHTML = `<div class='p-6 bg-red-50 text-red-600 rounded-2xl font-bold'>解析連線失敗：${e.message}</div>`; 
+            }
+        }
+
+        window.generateCaseStudy = async function() {
+            const cBox = document.getElementById('aiCaseBox');
+            const toolbar = document.getElementById('caseActionToolbar');
+            if (!apiKey) { window.showMessage("設定提示", "請先於右上角配置 API Key 以啟動算力生成案例。", "error"); return; }
+            
+            // 🌟 抓取產業別參數
+            const select = document.getElementById('industrySelect');
+            const customInput = document.getElementById('customIndustryInput');
+            let industry = "跨產業通用";
+            if(select) {
+                if(select.value === 'other' && customInput && customInput.value.trim() !== '') {
+                    industry = customInput.value.trim();
+                } else if (select.value !== 'other') {
+                    industry = select.value;
+                }
+            }
+
+            if(toolbar) toolbar.classList.add('hidden');
+            cBox.innerHTML = `<div class='flex flex-col items-center justify-center h-full py-20'><i class="fa-solid fa-cog fa-spin text-[6rem] text-indigo-600 mb-8"></i><p class='text-2xl font-black text-slate-800'>TONY 老師正為您撰寫「${industry}」長篇旗艦案例，請稍候...</p></div>`;
+            
+            const context = Object.values(iPAS_KnowledgeBase).join("\n");
+            // 🌟 將產業別動態注入 Prompt
+            const prompt = `你是 iPAS 首席顧問 TONY。請結合講義中所有核心考點：「企業 AI 導入流程 (POC/ROI)、生成式AI風險管理與 AI 治理(NIST/EU AI Act)、生成式AI工具選型、DIKW 價值淬鍊、資料處理與推論統計基礎、機器學習評估指標(Precision/Recall/F1)、ANN/CNN/RNN 架構選型、NLP 技術層次、強化學習 Q-learning、No-code 融合以及 XAI 可解釋性治理」，推演一個發生在 2026 年的「企業實戰長篇旗艦案例」。\n\n【目標產業】：${industry}\n\n內容必須包含：\n1. 針對「${industry}」的產業痛點分析與 POC 導入流程評估 (TCO/ROI)。\n2. 數據清洗策略與機器學習評估指標的取捨 (如 p-value、Precision 或 Recall 等公式表達請務必用 LaTeX)。\n3. 生成模型與工具的技術選型邏輯 (例如為何選用 Stable Diffusion 而非 Midjourney)。\n4. AI 風險管理 (防範幻覺、機密外洩) 與 NIST AI RMF 治理框架導入。\n5. TONY 老師的顧問總結。\n\n【嚴格約束】：絕對禁止摘要與刪減，不限字數，展現最高規格的顧問深度與落地細節。所有數學符號強制使用 LaTeX。Markdown 格式輸出。`;
+            try {
+                const response = await callGemini(prompt, 0.7);
+                cBox.innerHTML = parseMarkdownWithMath(response);
+                if(toolbar) toolbar.classList.remove('hidden');
+                renderMath('aiCaseBox'); 
+            } catch (e) { cBox.innerHTML = `<div class='p-6 bg-red-50 text-red-600 rounded-2xl font-bold'>生成失敗：${e.message}</div>`; }
+        }
+
+        window.copyKwContent = function() {
+            const contentBox = document.getElementById('kwContent');
+            if(!contentBox || contentBox.innerText.trim() === '') {
+                window.showMessage("操作提示", "目前沒有可複製的內容。", "error"); return;
+            }
+            const textToCopy = contentBox.innerText;
+            if(navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    window.showMessage("複製成功", "解析內容已成功複製至剪貼簿！");
+                }).catch(err => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        };
+
+        window.exportKwToWord = function() {
+            const contentBox = document.getElementById('kwContent');
+            const titleText = document.getElementById('kwTitleText');
+            if(!contentBox || contentBox.innerText.trim() === '') {
+                window.showMessage("操作提示", "目前沒有可匯出的內容。", "error"); return;
+            }
+            const term = titleText ? titleText.innerText : '知識點';
+            const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>TONY AI 解析 - " + term + "</title><style>body { font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif; line-height: 1.6; color: #333; } h2 { color: #1e3a8a; font-size: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;} h3 { color: #3730a3; font-size: 20px; } p { font-size: 16px; margin-bottom: 15px; }</style></head><body>";
+            const postHtml = "</body></html>";
+            const html = preHtml + contentBox.innerHTML + postHtml;
+            
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(html);
+            const filename = 'TONY_老師_AI解析_' + term + '.doc';
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            if (navigator.msSaveOrOpenBlob) { navigator.msSaveOrOpenBlob(blob, filename); } 
+            else { downloadLink.href = URL.createObjectURL(blob); downloadLink.download = filename; downloadLink.click(); }
+            document.body.removeChild(downloadLink);
+            window.showMessage("匯出成功", "Word 檔案已開始下載！");
+        };
+
+        window.copyChatMessage = function(elementId) {
+            const contentBox = document.getElementById(elementId);
+            if(!contentBox) return;
+            const textToCopy = contentBox.innerText;
+            if(navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    window.showMessage("複製成功", "AI 助教的回覆已成功複製至剪貼簿！");
+                }).catch(err => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        };
+
+        window.exportChatToWord = function(elementId) {
+            const contentBox = document.getElementById(elementId);
+            if(!contentBox) return;
+            
+            const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>TONY AI 顧問解析</title><style>body { font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif; line-height: 1.6; color: #333; } h2 { color: #1e3a8a; font-size: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;} h3 { color: #3730a3; font-size: 20px; } p { font-size: 16px; margin-bottom: 15px; }</style></head><body>";
+            const postHtml = "</body></html>";
+            const html = preHtml + contentBox.innerHTML + postHtml;
+            
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(html);
+            const filename = 'TONY_AI_顧問解析_' + new Date().getTime() + '.doc';
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            if (navigator.msSaveOrOpenBlob) { navigator.msSaveOrOpenBlob(blob, filename); } 
+            else { downloadLink.href = URL.createObjectURL(blob); downloadLink.download = filename; downloadLink.click(); }
+            document.body.removeChild(downloadLink);
+            window.showMessage("匯出成功", "Word 檔案已開始下載！");
+        };
+
+        window.copyCaseContent = function() {
+            const contentBox = document.getElementById('aiCaseBox');
+            if(!contentBox || contentBox.innerText.includes('請點擊右上方按鈕')) {
+                window.showMessage("操作提示", "目前沒有可複製的推演內容。", "error"); return;
+            }
+            const textToCopy = contentBox.innerText;
+            if(navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    window.showMessage("複製成功", "案例內容已成功複製至剪貼簿！");
+                }).catch(err => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        };
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; left: "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                window.showMessage("複製成功", "內容已成功複製至剪貼簿！");
+            } catch (err) {
+                window.showMessage("複製失敗", "您的瀏覽器不支援自動複製，請手動全選複製。", "error");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        window.exportToWord = function() {
+            const contentBox = document.getElementById('aiCaseBox');
+            if(!contentBox || contentBox.innerHTML.includes('fa-file-invoice')) {
+                window.showMessage("操作提示", "目前沒有可匯出的推演內容。", "error"); return;
+            }
+            const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>iPAS Case Study</title><style>body { font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif; line-height: 1.6; color: #333; } h2 { color: #1e3a8a; font-size: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;} h3 { color: #3730a3; font-size: 20px; } p { font-size: 16px; margin-bottom: 15px; }</style></head><body>";
+            const postHtml = "</body></html>";
+            const html = preHtml + contentBox.innerHTML + postHtml;
+            
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(html);
+            const filename = 'TONY_老師_AI_預測案例.doc';
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            if (navigator.msSaveOrOpenBlob) { navigator.msSaveOrOpenBlob(blob, filename); } 
+            else { downloadLink.href = URL.createObjectURL(blob); downloadLink.download = filename; downloadLink.click(); }
+            document.body.removeChild(downloadLink);
+            window.showMessage("匯出成功", "Word 檔案已開始下載！");
+        };
+
+        window.saveCaseLocal = function() {
+            const contentBox = document.getElementById('aiCaseBox');
+            const rawHtml = contentBox.innerHTML;
+            if(!rawHtml || rawHtml.includes('fa-file-invoice') || rawHtml.includes('fa-cog fa-spin')) {
+                window.showMessage("操作提示", "目前沒有可儲存的推演內容。", "error"); return;
+            }
+            let cases = JSON.parse(localStorage.getItem('tony_saved_cases') || '[]');
+            const timestamp = new Date().toLocaleString('zh-TW');
+            const newCase = { id: Date.now().toString(), time: timestamp, content: rawHtml };
+            cases.unshift(newCase);
+            localStorage.setItem('tony_saved_cases', JSON.stringify(cases));
+            window.showMessage("儲存成功", "案例已成功備份至瀏覽器本機紀錄！");
+        };
+
+        window.openCaseHistory = function() {
+            const listContainer = document.getElementById('historyList');
+            let cases = JSON.parse(localStorage.getItem('tony_saved_cases') || '[]');
+            if(cases.length === 0) {
+                listContainer.innerHTML = '<div class="text-center py-16 text-slate-400 font-black text-lg"><i class="fa-regular fa-folder-open text-4xl mb-4 block"></i>目前尚無儲存的歷史案例。</div>';
+            } else {
+                listContainer.innerHTML = cases.map(c => `
+                    <div class="bg-white border border-slate-200 p-6 rounded-3xl flex flex-col md:flex-row md:justify-between md:items-center mb-5 hover:shadow-lg transition-all">
+                        <div class="mb-4 md:mb-0">
+                            <h4 class="font-black text-slate-800 text-xl mb-1">旗艦級推演報告</h4>
+                            <p class="text-sm text-slate-500 font-bold"><i class="fa-regular fa-clock text-indigo-400"></i> ${c.time}</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="window.loadCaseLocal('${c.id}')" class="bg-indigo-50 text-indigo-700 border-2 border-indigo-100 hover:bg-indigo-100 px-5 py-2.5 rounded-xl text-sm font-black transition shadow-sm active:scale-95">載入報表</button>
+                            <button onclick="window.deleteCaseLocal('${c.id}')" class="bg-red-50 text-red-600 border-2 border-red-100 hover:bg-red-100 px-4 py-2.5 rounded-xl text-sm font-black transition shadow-sm active:scale-95"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            window.openModal('historyModal');
+        };
+
+        window.loadCaseLocal = function(id) {
+            let cases = JSON.parse(localStorage.getItem('tony_saved_cases') || '[]');
+            const target = cases.find(c => c.id === id);
+            if(target) {
+                document.getElementById('aiCaseBox').innerHTML = target.content;
+                document.getElementById('caseActionToolbar').classList.remove('hidden');
+                window.closeModal('historyModal');
+                window.renderMath('aiCaseBox');
+                window.showMessage("載入成功", "歷史推演報告已成功還原至面板。");
+            }
+        };
+
+        window.deleteCaseLocal = function(id) {
+            window.showConfirm("刪除確認", "確定要從本機移除這筆歷史案例嗎？", () => {
+                let cases = JSON.parse(localStorage.getItem('tony_saved_cases') || '[]');
+                cases = cases.filter(c => c.id !== id);
+                localStorage.setItem('tony_saved_cases', JSON.stringify(cases));
+                window.openCaseHistory(); 
+            });
+        };
+
+        // ==========================================
+        // 💬 CHATBOT 邏輯與動態迎賓長文注入
+        // ==========================================
+        
+        const initialWelcomeMessage = `同學你好！我是 TONY 老師的專屬 AI 助教。
+
+這套「iPAS AI應用規劃師考前衝刺系統」涵蓋了從 **DIKW 模型**、**資料處理與分析管線** 到 **生成式 AI 工具比較**、**AI 導入流程與風險管理 (NIST AI RMF)** 的最完整考點。
+
+請放心，所有的數學符號我都能為您完美呈現（例如 $\\bar{X}_j = \\frac{1}{N_j} \\sum_{k=1}^{N_j} X_{kj}$ 或 $P(Y|X)$）。有任何不懂的名詞或想探討的商業落地情境，隨時問我！`;
+
+        window.sendMessage = async function() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            
+            if (!apiKey) { 
+                window.showMessage("設定提示", "請先在右上角輸入您的 API 金鑰，才能喚醒 TONY 老師的專屬 AI 助教喔！", "error"); 
+                return; 
+            }
+            if (!msg) return;
+
+            addChatMsg("user", msg);
+            input.value = "";
+            
+            const loadingId = "loading-" + Date.now();
+            addChatMsg("system", `<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>AI 助教正在深度推演中...`, loadingId);
+
+            const context = Object.values(iPAS_KnowledgeBase).join("\n");
+            const prompt = `你是 TONY 老師的 AI 助教。講義包含 機器學習演算法與評估指標(Precision/Recall)、AI導入流程與ROI評估、生成式AI風險管理(幻覺/版權/偏見)、AI治理(NIST/EU AI Act)、生成式AI模型與工具比較、資料處理生命週期、推論統計、NLP 技術堆疊、Q-learning、ANN/CNN/RNN 家族、XAI 等核心。請針對學生的問題給出【極度詳盡且專業】的回答，並推演商業應用。文中所有的數學變數與機率公式請【務必強制使用 LaTeX 語法】（例如將 p-value 寫為 $p$-value，或者 $P(Y|X)$）呈現：\n問題：${msg}`;
+            
+            try {
+                const response = await callGemini(prompt, 0.7);
+                
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) loadingEl.remove();
+                
+                addChatMsg("ai", response);
+            } catch (e) { 
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) loadingEl.remove();
+                addChatMsg("system", `發生錯誤：請檢查網路狀態或 API 金鑰是否正確。（系統回報：${e.message}）`); 
+            }
+        }
+
+        function addChatMsg(role, text, id = null) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            if (id) div.id = id;
+            
+            const imgPath = 'https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg';
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'gap-5'} mb-8 fade-in w-full`;
+            
+            if (role === 'ai') {
+                const msgId = 'msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                div.innerHTML = `
+                    <img src="${imgPath}" class="w-12 h-12 rounded-full object-cover mt-1 border-[3px] border-indigo-200 shadow-lg flex-shrink-0">
+                    <div class="flex flex-col gap-1.5" style="width: calc(100% - 3.5rem);">
+                        <div id="${msgId}" class="bg-white p-6 rounded-[1.5rem] rounded-tl-none shadow-sm border border-slate-100 markdown-body text-slate-700 leading-relaxed font-medium text-[15px]">
+                            ${parseMarkdownWithMath(text)}
+                        </div>
+                        <div class="flex items-center gap-4 px-3 pt-1">
+                            <button onclick="window.copyChatMessage('${msgId}')" class="text-[12px] font-black text-slate-400 hover:text-indigo-500 transition-colors flex items-center gap-1.5 active:scale-95"><i class="fa-regular fa-copy"></i> 複製內容</button>
+                            <button onclick="window.exportChatToWord('${msgId}')" class="text-[12px] font-black text-slate-400 hover:text-blue-500 transition-colors flex items-center gap-1.5 active:scale-95"><i class="fa-solid fa-file-word"></i> 儲存 Word</button>
+                        </div>
+                    </div>
+                `;
+            } else if (role === 'user') {
+                div.innerHTML = `<div class="bg-slate-900 text-white p-5 rounded-[2rem] rounded-tr-none max-w-[85%] font-bold shadow-2xl leading-relaxed text-[16px]">${text}</div>`;
+            } else {
+                div.innerHTML = `<div class="bg-indigo-50 text-indigo-700 text-[14px] px-6 py-4 rounded-2xl mx-auto border border-indigo-100 font-black shadow-sm flex items-center justify-center">${text}</div>`;
+            }
+            container.appendChild(div);
+            
+            setTimeout(() => { 
+                container.scrollTop = container.scrollHeight; 
+                renderMath('chatMessages'); 
+            }, 50);
+        }
+
+        // 🌟 核心升級：自動重試機制 (Exponential Backoff)，搭配專屬模型端點解決連線異常
+        async function callGemini(prompt, temp = 0.7) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: temp, maxOutputTokens: 8192 } };
+            
+            let retries = 5;
+            let delay = 1000;
+            
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+                    if (!response.ok) {
+                        const err = await response.json();
+                        throw new Error(err.error?.message || 'API 請求失敗');
+                    }
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === retries - 1) throw error; 
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2; // 指數退避：1秒, 2秒, 4秒, 8秒, 16秒
+                }
+            }
+        }
+
+        window.toggleChat = function() { document.getElementById('chatWindow').classList.toggle('hidden'); }
+        
+        document.addEventListener('click', e => { if (e.target.classList.contains('keyword')) window.runRAGExplanation(e.target.dataset.term || e.target.innerText); });
+        
+        // 初始化與綁定事件
+        document.addEventListener('DOMContentLoaded', () => { 
+            updateApiKeyUI(); 
+            if(!document.getElementById('appView').classList.contains('hidden')) {
+                 window.navTo('home'); 
+            }
+            
+            const chatMessagesContainer = document.getElementById('chatMessages');
+            if (chatMessagesContainer) {
+                chatMessagesContainer.innerHTML = ''; 
+                addChatMsg('ai', initialWelcomeMessage);
+            }
+
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault(); 
+                        window.sendMessage();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
